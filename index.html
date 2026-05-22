@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>amenitiz — career compass — sales</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:#507FE6; --blue-dark:#2D58B8; --blue-darker:#1A3A8A; --blue-light:#7BA3EF;
+  --blue-pale:#D6E4FB; --blue-bg:#EEF4FF;
+  --gold:#C9A96E; --gold-dark:#8B6F3F; --gold-light:#E8D5B0; --gold-bg:#FFF8ED;
+  --hybrid:#9B6FB0; --hybrid-bg:#F5E8FF; --hybrid-light:#D9BBE7;
+  --white:#FFFFFF; --gray-50:#F7F9FE; --gray-100:#EBF0FA; --gray-200:#CFDAF5;
+  --gray-400:#8FA6D4; --gray-600:#4A6199; --gray-900:#0D1F4A;
+  --font:'DM Sans',sans-serif; --radius:16px; --radius-sm:10px;
+}
+body { font-family:var(--font); background:var(--gray-50); color:var(--gray-900); min-height:100vh; line-height:1.6; }
+
+/* GATE */
+#gate { position:fixed; inset:0; z-index:1000; background:var(--blue-darker); display:flex; align-items:center; justify-content:center; padding:24px; }
+#gate.hidden { display:none; }
+.gate-bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.gate-blob { position:absolute; border-radius:50%; background:rgba(255,255,255,0.04); }
+.gb1 { width:400px; height:320px; top:-80px; left:-60px; border-radius:60% 40% 70% 30%; }
+.gb2 { width:280px; height:220px; bottom:-40px; right:-40px; border-radius:40% 60% 30% 70%; }
+.gb3 { width:160px; height:160px; top:40%; left:60%; border-radius:50%; background:rgba(201,169,110,0.06); }
+.gate-deco-tl { position:absolute; top:32px; left:32px; opacity:0.25; }
+.gate-deco-br { position:absolute; bottom:32px; right:32px; opacity:0.2; }
+.gate-card { position:relative; z-index:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:40px 36px 36px; width:100%; max-width:400px; backdrop-filter:blur(12px); animation:gateIn .4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes gateIn { from { opacity:0; transform:translateY(16px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+.gate-logo { font-size:18px; font-weight:300; color:var(--white); letter-spacing:-.01em; margin-bottom:4px; }
+.gate-title { font-size:22px; font-weight:500; color:var(--white); margin-bottom:6px; line-height:1.2; }
+.gate-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:28px; line-height:1.5; }
+.gate-field { margin-bottom:14px; }
+.gate-label { display:block; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.07em; color:rgba(255,255,255,0.5); margin-bottom:6px; }
+.gate-input { width:100%; padding:11px 14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; font-family:var(--font); font-size:14px; color:var(--white); outline:none; transition:border-color .15s,background .15s; }
+.gate-input::placeholder { color:rgba(255,255,255,0.3); }
+.gate-input:focus { border-color:rgba(255,255,255,0.4); background:rgba(255,255,255,0.12); }
+.gate-input.error { border-color:#F08080; }
+.gate-error { font-size:12px; color:#F08080; margin-top:8px; min-height:18px; display:flex; align-items:center; gap:5px; }
+.gate-error::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#F08080; flex-shrink:0; }
+.gate-error:empty { display:none; } .gate-error:empty::before { display:none; }
+.gate-btn { width:100%; margin-top:20px; padding:13px; background:var(--blue); border:none; border-radius:10px; font-family:var(--font); font-size:14px; font-weight:500; color:var(--white); cursor:pointer; transition:background .15s,transform .1s; letter-spacing:.01em; }
+.gate-btn:hover { background:var(--blue-dark); } .gate-btn:active { transform:scale(.99); }
+.gate-hint { margin-top:16px; text-align:center; font-size:11.5px; color:rgba(255,255,255,0.3); line-height:1.5; }
+
+/* APP */
+#app { display:none; } #app.visible { display:block; }
+header { background:var(--blue); padding:0; position:relative; overflow:hidden; min-height:72px; display:flex; align-items:center; }
+.header-bg { position:absolute; inset:0; pointer-events:none; }
+.blob { position:absolute; border-radius:50%; background:rgba(255,255,255,0.08); }
+.blob-1 { width:180px; height:140px; top:-40px; left:60px; border-radius:60% 40% 70% 30%; }
+.blob-2 { width:120px; height:100px; top:10px; right:200px; border-radius:40% 60% 30% 70%; }
+.blob-3 { width:80px; height:80px; bottom:-20px; right:80px; border-radius:50%; }
+.deco-svg { position:absolute; right:24px; top:50%; transform:translateY(-50%); opacity:0.5; }
+.header-inner { position:relative; z-index:1; padding:16px 40px; display:flex; align-items:center; justify-content:space-between; width:100%; }
+.logo { font-size:20px; font-weight:300; color:var(--white); letter-spacing:-.01em; }
+.header-right { display:flex; align-items:center; gap:16px; }
+.header-tag { font-size:12px; font-weight:400; color:rgba(255,255,255,0.7); letter-spacing:.02em; }
+.logout-btn { font-size:11.5px; font-weight:400; color:rgba(255,255,255,0.5); background:none; border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:4px 12px; cursor:pointer; font-family:var(--font); transition:all .15s; letter-spacing:.01em; }
+.logout-btn:hover { color:var(--white); border-color:rgba(255,255,255,0.5); }
+
+.container { max-width:1100px; margin:0 auto; padding:28px 24px 60px; }
+
+/* PATH SELECTOR */
+.selector-intro { text-align:center; margin-bottom:18px; }
+.selector-title { font-size:22px; font-weight:500; color:var(--gray-900); margin-bottom:8px; letter-spacing:-.015em; }
+.selector-sub { font-size:12.5px; color:var(--gray-600); max-width:680px; margin:0 auto; line-height:1.55; }
+.paths-container { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,0.42fr); gap:16px; align-items:start; margin-bottom:22px; }
+.path-section { min-width:0; border-radius:14px; padding:14px 14px 16px; border:1.5px solid; }
+.path-section-ic { background:linear-gradient(180deg,var(--blue-bg) 0%,var(--white) 80%); border-color:var(--blue-pale); }
+.path-section-mg { background:linear-gradient(180deg,var(--gold-bg) 0%,var(--white) 80%); border-color:var(--gold-light); }
+.path-head { margin-bottom:12px; padding-bottom:10px; border-bottom:1px dashed; display:flex; align-items:baseline; gap:10px; }
+.path-section-ic .path-head { border-bottom-color:var(--blue-pale); }
+.path-section-mg .path-head { border-bottom-color:var(--gold-light); }
+.path-head-text { flex:1; min-width:0; }
+.path-head-title { font-size:13px; font-weight:600; letter-spacing:.02em; line-height:1.2; }
+.path-section-ic .path-head-title { color:var(--blue-darker); }
+.path-section-mg .path-head-title { color:var(--gold-dark); }
+.path-head-sub { font-size:11.5px; font-weight:400; color:var(--gray-600); margin-top:3px; line-height:1.4; }
+.ic-grid-wrap { overflow-x:auto; padding-bottom:4px; }
+.ic-grid { display:grid; grid-template-columns:48px repeat(4,minmax(118px,1fr)); gap:6px; min-width:580px; }
+.track-header { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-400); text-align:center; padding:4px 4px 8px; }
+.mg-ladder { display:flex; flex-direction:column; gap:6px; }
+.mg-row { display:grid; grid-template-columns:48px 1fr; gap:6px; }
+.mg-roles { display:flex; gap:6px; flex-wrap:wrap; }
+.mg-roles .org-cell { flex:1 1 0; min-width:120px; }
+
+.level-label { font-size:11px; font-weight:600; color:var(--gray-400); text-align:center; align-self:center; letter-spacing:.04em; user-select:none; cursor:pointer; padding:8px 4px; border-radius:8px; transition:all .15s; background:var(--white); border:1.5px solid var(--gray-200); position:relative; min-height:42px; display:flex; align-items:center; justify-content:center; }
+.level-label:hover { background:var(--blue-bg); border-color:var(--blue-light); color:var(--blue); }
+.level-label.mg-label:hover { background:var(--gold-bg); border-color:var(--gold); color:var(--gold-dark); }
+.level-label.active-level { background:var(--blue); color:var(--white); border-color:var(--blue); box-shadow:0 2px 6px rgba(80,127,230,0.3); }
+.level-label.mg-label.active-level { background:var(--gold); color:var(--white); border-color:var(--gold); box-shadow:0 2px 6px rgba(201,169,110,0.35); }
+
+/* Cell wraps multi-role stacks (e.g. IC1 SDR has Inbound + Outbound) */
+.cell-wrap { display:flex; flex-direction:column; gap:4px; min-height:42px; }
+.org-cell { background:var(--white); border:1.5px solid var(--gray-200); border-radius:10px; padding:7px 9px; font-size:11.5px; font-family:var(--font); font-weight:400; color:var(--gray-600); cursor:pointer; transition:all .15s; text-align:center; line-height:1.25; display:flex; align-items:center; justify-content:center; flex:1 1 0; min-height:38px; }
+.org-cell:hover { border-color:var(--blue-light); color:var(--blue); background:var(--blue-bg); }
+.org-cell.active { border-color:var(--blue); background:var(--blue); color:var(--white); font-weight:500; box-shadow:0 2px 8px rgba(80,127,230,0.25); }
+.org-cell-mg { border-color:var(--gold-light); }
+.org-cell-mg:hover { border-color:var(--gold); color:var(--gold-dark); background:var(--gold-bg); }
+.org-cell-mg.active { border-color:var(--gold); background:var(--gold); color:var(--white); box-shadow:0 2px 8px rgba(201,169,110,0.3); }
+.org-cell-hybrid { border-color:var(--hybrid-light); border-style:dashed; }
+.org-cell-hybrid:hover { border-color:var(--hybrid); color:var(--hybrid); background:var(--hybrid-bg); border-style:solid; }
+.org-cell-hybrid.active { border-color:var(--hybrid); background:var(--hybrid); color:var(--white); border-style:solid; box-shadow:0 2px 8px rgba(155,111,176,0.3); }
+.org-cell-gated { opacity:0.55; border-style:dashed; flex-direction:column; gap:2px; padding:6px 9px; transition:opacity .2s,border-style .2s,background .15s; }
+.org-cell-gated:hover { opacity:1; border-style:solid; }
+.org-cell-gated.active { opacity:1; border-style:solid; }
+.gate-tag { font-size:9px; font-style:italic; text-transform:uppercase; letter-spacing:.05em; color:var(--gray-400); font-weight:500; }
+.org-cell-gated:hover .gate-tag, .org-cell-gated.active .gate-tag { color:inherit; opacity:0.8; }
+.org-empty { border:1px dashed rgba(207,218,245,0.5); border-radius:10px; background:transparent; min-height:42px; }
+
+/* SECTION HEADERS */
+.sec-divider { display:flex; align-items:center; gap:10px; margin:0 0 10px; flex-wrap:wrap; }
+.sec-pill { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:3px 10px; border-radius:12px; }
+.sec-pill-blue { color:var(--blue-darker); background:var(--blue-bg); border:1px solid var(--blue-pale); }
+.sec-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; flex:1; min-width:200px; }
+
+/* COLLAPSIBLE PANEL */
+.panel { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); margin-bottom:18px; overflow:hidden; transition:border-color .2s; }
+.panel.is-mg { border-color:var(--gold-light); }
+.panel.is-hybrid { border-color:var(--hybrid-light); }
+.panel-header { display:flex; align-items:center; gap:12px; padding:13px 16px; cursor:pointer; background:var(--blue-bg); transition:background .15s; user-select:none; }
+.panel.is-mg .panel-header { background:var(--gold-bg); }
+.panel.is-hybrid .panel-header { background:var(--hybrid-bg); }
+.panel-header:hover { background:var(--blue-pale); }
+.panel.is-mg .panel-header:hover { background:var(--gold-light); }
+.panel.is-hybrid .panel-header:hover { background:var(--hybrid-light); }
+.panel-icon { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--blue-dark); background:var(--white); padding:3px 9px; border-radius:12px; border:1px solid var(--blue-pale); flex-shrink:0; }
+.panel.is-mg .panel-icon { color:var(--gold-dark); border-color:var(--gold); }
+.panel.is-hybrid .panel-icon { color:var(--hybrid); border-color:var(--hybrid-light); }
+.panel-title { flex:1; font-size:13.5px; font-weight:500; color:var(--blue-darker); }
+.panel.is-mg .panel-title { color:var(--gold-dark); }
+.panel.is-hybrid .panel-title { color:var(--hybrid); }
+.panel-title-strong { font-weight:600; }
+.panel-hint { font-size:11px; color:var(--gray-600); font-style:italic; margin-right:4px; }
+.panel-chevron { width:22px; height:22px; display:flex; align-items:center; justify-content:center; transition:transform .25s cubic-bezier(.4,0,.2,1); color:var(--blue-dark); flex-shrink:0; }
+.panel.is-mg .panel-chevron { color:var(--gold-dark); }
+.panel.is-hybrid .panel-chevron { color:var(--hybrid); }
+.panel.is-open .panel-chevron { transform:rotate(180deg); }
+.panel-body { max-height:0; overflow:hidden; transition:max-height .35s cubic-bezier(.4,0,.2,1); }
+.panel.is-open .panel-body { max-height:3000px; }
+.panel-inner { padding:16px 18px 18px; }
+
+/* Tabs */
+.cmp-tabs { display:flex; gap:4px; border-bottom:1.5px solid var(--gray-100); margin-bottom:16px; flex-wrap:wrap; }
+.cmp-tab { font-family:var(--font); font-size:12.5px; font-weight:500; color:var(--gray-600); background:transparent; border:none; padding:10px 16px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1.5px; transition:color .15s,border-color .15s; letter-spacing:.01em; display:flex; align-items:center; gap:6px; }
+.cmp-tab:hover { color:var(--blue-dark); }
+.panel.is-mg .cmp-tab:hover { color:var(--gold-dark); }
+.cmp-tab.active { color:var(--blue-dark); border-bottom-color:var(--blue); font-weight:600; background:var(--blue-bg); }
+.panel.is-mg .cmp-tab.active { color:var(--gold-dark); border-bottom-color:var(--gold); background:var(--gold-bg); }
+.cmp-tab-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.dot-core { background:#2E7D5C; } .dot-persona { background:#6B3FA0; }
+.cmp-content { display:none; }
+.cmp-content.active { display:block; animation:fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+/* Level Definition content */
+.ld-mantra { font-style:italic; font-size:13.5px; color:var(--gray-600); padding:11px 14px; background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:4px; margin-bottom:14px; line-height:1.55; }
+.panel.is-mg .ld-mantra { background:var(--gold-bg); border-left-color:var(--gold); }
+.ld-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.ld-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
+.ld-dim { background:var(--gray-50); border-radius:var(--radius-sm); padding:11px 13px; border:1px solid var(--gray-100); }
+.ld-dim-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--blue); margin-bottom:5px; }
+.panel.is-mg .ld-dim-label { color:var(--gold-dark); }
+.ld-dim-text { font-size:12px; color:var(--gray-600); line-height:1.55; }
+
+/* Competencies cards */
+.cmp-grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.cmp-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.cmp-card { background:var(--gray-50); border-radius:var(--radius-sm); padding:12px 14px; border:1px solid var(--gray-100); border-left:3px solid #2E7D5C; }
+.cmp-card.persona { border-left-color:#6B3FA0; }
+.cmp-card-label { font-size:11.5px; font-weight:600; color:#2E7D5C; margin-bottom:7px; line-height:1.3; }
+.cmp-card.persona .cmp-card-label { color:#6B3FA0; }
+.cmp-bullets { margin:0; padding-left:16px; list-style:disc; }
+.cmp-bullets li { font-size:11.5px; color:var(--gray-600); line-height:1.55; margin-bottom:4px; }
+.cmp-bullets li:last-child { margin-bottom:0; }
+
+/* JOURNEY */
+.journey-card { background:var(--blue); border-radius:var(--radius); padding:20px 24px 18px; margin-bottom:16px; position:relative; overflow:hidden; }
+.journey-card.is-mg { background:var(--gold-dark); }
+.journey-card.is-hybrid { background:var(--hybrid); }
+.journey-card .blob { background:rgba(255,255,255,0.06); }
+.journey-card .jb1 { width:160px; height:120px; top:-30px; right:40px; border-radius:50% 40% 60% 50%; }
+.journey-card .jb2 { width:80px; height:80px; bottom:-20px; left:20px; border-radius:40% 60% 50% 60%; }
+.journey-deco { position:absolute; right:20px; bottom:10px; opacity:0.3; }
+.journey-label { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.6); margin-bottom:14px; position:relative; z-index:1; }
+.journey { display:flex; align-items:center; gap:0; overflow-x:auto; padding-bottom:2px; position:relative; z-index:1; }
+.jstep { display:flex; flex-direction:column; align-items:center; flex-shrink:0; cursor:pointer; transition:transform .15s; }
+.jstep:hover { transform:translateY(-2px); } .jstep:hover .jcircle { box-shadow:0 4px 12px rgba(0,0,0,0.18); }
+.jcircle { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:500; flex-shrink:0; transition:box-shadow .15s; }
+.j-past { background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5); border:1.5px solid rgba(255,255,255,0.2); }
+.j-current { background:var(--white); color:var(--blue); border:2px solid var(--white); font-weight:600; }
+.j-next { background:rgba(255,255,255,0.25); color:var(--white); border:2px solid rgba(255,255,255,0.5); }
+.j-future { background:transparent; color:rgba(255,255,255,0.35); border:1.5px dashed rgba(255,255,255,0.2); }
+.jcircle.j-mg { background:rgba(255,255,255,0.2); color:rgba(255,255,255,0.85); border-color:rgba(255,255,255,0.35); }
+.jcircle.j-mg.j-current { background:var(--white); color:var(--gold-dark); border:2px solid var(--white); }
+.jcircle.j-hybrid { background:rgba(255,255,255,0.18); color:rgba(255,255,255,0.9); border:1.5px dashed rgba(255,255,255,0.45); }
+.jcircle.j-hybrid.j-current { background:var(--white); color:var(--hybrid); border:2px solid var(--white); border-style:solid; }
+.jlabel { font-size:10px; color:rgba(255,255,255,0.5); text-align:center; margin-top:6px; max-width:80px; line-height:1.3; }
+.jlabel.current { color:var(--white); font-weight:500; } .jlabel.next { color:rgba(255,255,255,0.75); }
+.jarrow { width:24px; height:2px; background:rgba(255,255,255,0.2); flex-shrink:0; position:relative; margin-bottom:20px; }
+.jarrow::after { content:''; position:absolute; right:-5px; top:-4px; border-left:8px solid rgba(255,255,255,0.2); border-top:5px solid transparent; border-bottom:5px solid transparent; }
+.jarrow.active { background:rgba(255,255,255,0.5); } .jarrow.active::after { border-left-color:rgba(255,255,255,0.5); }
+.jarrow.j-optional { background:transparent; border-top:1.5px dashed rgba(255,255,255,0.45); height:0; margin-top:calc(-1.5px / 2); }
+.jarrow.j-optional::after { border-left-color:rgba(255,255,255,0.45); }
+.joptional-label { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.55); white-space:nowrap; background:var(--blue); padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); }
+.is-mg .joptional-label { background:#7A5630; }
+.is-hybrid .joptional-label { background:#7A4F90; }
+.jarrow-wrap { position:relative; display:flex; align-items:center; justify-content:center; }
+
+/* Paths (alternative growth options) */
+.paths-row { margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15); display:flex; flex-wrap:wrap; align-items:center; gap:8px; position:relative; z-index:1; }
+.paths-label { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,0.7); margin-right:4px; }
+.path-pill { font-size:11.5px; font-weight:500; color:var(--white); background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); padding:5px 11px; border-radius:14px; cursor:pointer; transition:background .15s,border-color .15s; font-family:var(--font); display:inline-flex; align-items:center; gap:6px; }
+.path-pill:hover { background:rgba(255,255,255,0.3); border-color:rgba(255,255,255,0.55); }
+.path-pill-note { font-size:10px; color:rgba(255,255,255,0.7); font-style:italic; }
+.lateral-pill { font-size:11px; color:var(--white); background:rgba(255,255,255,0.1); border:1px dashed rgba(255,255,255,0.4); padding:4px 10px; border-radius:14px; cursor:pointer; font-family:var(--font); }
+.lateral-pill:hover { background:rgba(255,255,255,0.2); }
+.lateral-label { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,0.55); margin-right:4px; }
+
+/* Gate banner (shown when a gated/aspirational role is selected) */
+.gate-banner { display:flex; align-items:flex-start; gap:12px; background:linear-gradient(90deg,#FFF6E6 0%,var(--white) 70%); border:1px dashed var(--gold); border-radius:var(--radius-sm); padding:12px 14px 12px 16px; margin-bottom:14px; }
+.gate-banner-icon { color:var(--gold-dark); flex-shrink:0; margin-top:1px; }
+.gate-banner-text { flex:1; min-width:0; }
+.gate-banner-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:3px; }
+.gate-banner-body { font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.gate-banner-body strong { color:var(--gray-900); font-weight:600; }
+
+/* KPI strip */
+.kpi-strip { margin-bottom:18px; }
+.timeline-banner { display:flex; align-items:center; gap:14px; background:linear-gradient(90deg,var(--blue-bg) 0%,var(--white) 60%); border:1px solid var(--blue-pale); border-radius:var(--radius-sm); padding:12px 16px; }
+.is-mg .timeline-banner { background:linear-gradient(90deg,var(--gold-bg) 0%,var(--white) 60%); border-color:var(--gold-light); }
+.is-hybrid .timeline-banner { background:linear-gradient(90deg,var(--hybrid-bg) 0%,var(--white) 60%); border-color:var(--hybrid-light); }
+.timeline-icon { color:var(--blue-dark); flex-shrink:0; display:flex; align-items:center; justify-content:center; width:34px; height:34px; background:var(--white); border-radius:50%; border:1px solid var(--blue-pale); }
+.is-mg .timeline-icon { color:var(--gold-dark); border-color:var(--gold); }
+.is-hybrid .timeline-icon { color:var(--hybrid); border-color:var(--hybrid-light); }
+.timeline-text { flex:1; min-width:0; }
+.timeline-row { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.timeline-label { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--blue-dark); padding:2px 8px; background:var(--white); border:1px solid var(--blue-pale); border-radius:10px; }
+.is-mg .timeline-label { color:var(--gold-dark); border-color:var(--gold); }
+.is-hybrid .timeline-label { color:var(--hybrid); border-color:var(--hybrid-light); }
+.timeline-value { font-size:14px; font-weight:600; color:var(--gray-900); }
+.timeline-caption { font-size:11.5px; color:var(--gray-600); margin-top:4px; line-height:1.5; }
+.timeline-caption strong { font-weight:600; color:var(--gray-900); }
+
+/* Role summary */
+.role-summary { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:18px; font-size:13.5px; color:var(--gray-600); line-height:1.6; border-left:3px solid var(--blue); }
+.role-summary strong { color:var(--blue-dark); font-weight:500; display:block; margin-bottom:3px; }
+.role-summary.is-mg { border-left-color:var(--gold); }
+.role-summary.is-mg strong { color:var(--gold-dark); }
+.role-summary.is-hybrid { border-left-color:var(--hybrid); }
+.role-summary.is-hybrid strong { color:var(--hybrid); }
+
+/* Role competencies */
+.legend { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+.leg { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--gray-600); }
+.ldot { width:9px; height:9px; border-radius:3px; flex-shrink:0; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.col-header { padding:10px 14px; border-radius:var(--radius-sm) var(--radius-sm) 0 0; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.05em; }
+.col-now { background:var(--blue); color:var(--white); }
+.col-now.is-mg { background:var(--gold-dark); }
+.col-now.is-hybrid { background:var(--hybrid); }
+.col-next { background:var(--blue-pale); color:var(--blue-dark); }
+.col-next.is-terminal { background:var(--gray-100); color:var(--gray-600); font-style:italic; }
+.col-body { border:1px solid var(--gray-100); border-top:none; border-radius:0 0 var(--radius-sm) var(--radius-sm); background:var(--white); }
+.comp-row { padding:11px 14px; border-bottom:1px solid var(--gray-100); }
+.comp-row:last-child { border-bottom:none; }
+.comp-name { font-size:12.5px; font-weight:500; color:var(--gray-900); margin-bottom:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.comp-desc { font-size:12px; color:var(--gray-600); line-height:1.55; }
+.comp-na { font-size:12px; color:var(--gray-400); font-style:italic; }
+.badge { font-size:10px; padding:2px 7px; border-radius:10px; font-weight:400; white-space:nowrap; }
+.b-u { background:var(--blue-bg); color:var(--blue-dark); }
+.b-r { background:#EDF4FF; color:var(--blue-darker); border:1px solid var(--blue-pale); }
+.b-s { background:var(--gold-bg); color:var(--gold-dark); }
+.b-new { background:var(--gold-light); color:var(--gold-dark); font-weight:500; }
+.b-out { background:#FFE8D9; color:#A04A1A; border:1px solid #F2A876; font-weight:500; }
+.b-in  { background:#D9F0E5; color:#1A6B43; border:1px solid #76C29E; font-weight:500; }
+
+/* ── HERO ── */
+.hero { position:relative; padding:8px 0 22px; margin-bottom:8px; }
+.hero-deco { position:absolute; top:-8px; right:-12px; width:120px; height:120px; pointer-events:none; opacity:0.5; }
+.hero-title { font-size:30px; font-weight:500; color:var(--gray-900); letter-spacing:-.025em; margin-bottom:6px; line-height:1.15; }
+.hero-subtitle { font-size:14px; color:var(--gray-600); max-width:780px; line-height:1.55; font-weight:400; }
+.hero-rule { height:1px; background:linear-gradient(90deg,var(--gray-200) 0%,transparent 100%); margin:22px 0 18px; }
+
+/* ── SECTION HEADER WITH ICON ── */
+.sec-h { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.sec-h-icon { width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.sec-h-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em; color:var(--gray-600); }
+.sec-h-rule { flex:1; height:1px; background:var(--gray-100); margin-left:6px; }
+
+/* ── NAVIGATE STEPS ── */
+.nav-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.nav-step { background:var(--blue-bg); border:1px solid var(--blue-pale); border-radius:var(--radius-sm); padding:14px 14px 13px; position:relative; }
+.nav-step-num { position:absolute; top:14px; left:14px; width:22px; height:22px; border-radius:50%; background:var(--blue); color:var(--white); font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.nav-step-body { padding-left:32px; font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.nav-step-body strong { color:var(--gray-900); font-weight:600; }
+
+/* ── ORG STRUCTURE INTRO ── */
+.org-intro { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.org-intro-card { padding:16px 18px 17px; border-radius:var(--radius-sm); border:1px solid; border-left-width:3px; }
+.org-intro-card.is-ic { background:linear-gradient(180deg,var(--blue-bg) 0%,var(--white) 100%); border-color:var(--blue-pale); border-left-color:var(--blue); }
+.org-intro-card.is-mg { background:linear-gradient(180deg,var(--gold-bg) 0%,var(--white) 100%); border-color:var(--gold-light); border-left-color:var(--gold); }
+.org-intro-title { font-size:14px; font-weight:600; margin-bottom:6px; letter-spacing:-.005em; }
+.org-intro-card.is-ic .org-intro-title { color:var(--blue-darker); }
+.org-intro-card.is-mg .org-intro-title { color:var(--gold-dark); }
+.org-intro-text { font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.org-intro-text .hybrid-mention { color:var(--hybrid); font-weight:600; }
+
+/* ── WHAT YOU NEED TO KNOW ── */
+.wynk { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.wynk-card { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:14px 15px 15px; }
+.wynk-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.wynk-title { font-size:13px; font-weight:600; color:var(--gray-900); }
+.wynk-anchor { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:2px 7px; border-radius:8px; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.wynk-text { font-size:12px; color:var(--gray-600); line-height:1.55; }
+.wynk-text strong { color:var(--gray-900); font-weight:600; }
+
+/* ── ROLE COMPETENCIES — TYPES EXPLAINER ── */
+.types-intro { font-size:12.5px; color:var(--gray-600); line-height:1.55; padding:11px 14px; background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:4px; margin-bottom:14px; }
+.types-grid { display:flex; flex-direction:column; gap:10px; }
+.type-card { background:var(--gray-50); border-radius:var(--radius-sm); padding:12px 14px 13px; border:1px solid var(--gray-100); border-left:3px solid; }
+.type-card.is-u { border-left-color:var(--blue-light); }
+.type-card.is-r { border-left-color:var(--blue); }
+.type-card.is-s { border-left-color:var(--gold); }
+.type-head { display:flex; align-items:center; gap:8px; margin-bottom:5px; flex-wrap:wrap; }
+.type-title { font-size:13px; font-weight:600; color:var(--gray-900); }
+.type-tag { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; padding:2px 7px; border-radius:8px; }
+.type-tag.is-u { background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.type-tag.is-r { background:#EDF4FF; color:var(--blue-darker); border:1px solid var(--blue-pale); }
+.type-tag.is-s { background:var(--gold-bg); color:var(--gold-dark); border:1px solid var(--gold-light); }
+.type-text { font-size:12px; color:var(--gray-600); line-height:1.55; margin-bottom:6px; }
+.type-examples { font-size:11.5px; color:var(--gray-600); font-style:italic; }
+.type-examples strong { font-style:normal; font-weight:600; color:var(--gray-900); margin-right:4px; }
+
+/* ── CURRENT LEVEL ── */
+.curlev { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 19px; margin-bottom:18px; }
+.curlev-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.curlev-icon { width:36px; height:36px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--blue-pale); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.curlev-h-text { flex:1; min-width:0; }
+.curlev-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.curlev-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.curlev-rule { height:1px; background:var(--gray-100); margin-bottom:12px; }
+.curlev-card { background:var(--blue-bg); border:1px solid var(--blue-pale); border-left:3px solid var(--blue); border-radius:var(--radius-sm); padding:12px 14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.curlev-card.is-mg { background:var(--gold-bg); border-color:var(--gold-light); border-left-color:var(--gold); }
+.curlev-card.is-hybrid { background:var(--hybrid-bg); border-color:var(--hybrid-light); border-left-color:var(--hybrid); }
+.curlev-pill { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:10px; background:var(--white); color:var(--blue-dark); border:1px solid var(--blue-pale); flex-shrink:0; }
+.curlev-card.is-mg .curlev-pill { color:var(--gold-dark); border-color:var(--gold-light); }
+.curlev-card.is-hybrid .curlev-pill { color:var(--hybrid); border-color:var(--hybrid-light); }
+.curlev-headline { font-size:13.5px; font-weight:600; color:var(--gray-900); flex-shrink:0; }
+.curlev-text { flex:1; min-width:200px; font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.curlev-text strong { color:var(--gray-900); font-weight:600; }
+
+/* Embed timeline inside curlev */
+.curlev .timeline-banner { margin-bottom:12px; }
+
+/* Gate banner inside curlev */
+.curlev .gate-banner { margin-bottom:12px; margin-top:0; }
+
+/* ── PROGRESSION PATH ── */
+.prog { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 20px; margin-bottom:18px; }
+.prog-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.prog-icon { width:36px; height:36px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--blue-pale); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.prog-h-text { flex:1; min-width:0; }
+.prog-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.prog-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.prog-rule { height:1px; background:var(--gray-100); margin-bottom:14px; }
+.prog-intro { font-size:12.5px; color:var(--gray-600); line-height:1.55; margin-bottom:12px; max-width:780px; }
+.prog-types-link { display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:4px 4px 4px 0; cursor:pointer; user-select:none; }
+.prog-types-pill { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:10px; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.prog-types-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; }
+
+/* ── COMPETENCY GROUPS (by type) ── */
+.cmp-group { margin-bottom:16px; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--gray-100); }
+.cmp-group:last-child { margin-bottom:0; }
+.cmp-group-banner { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--blue-bg); border-bottom:1px solid var(--blue-pale); flex-wrap:wrap; }
+.cmp-group.is-s .cmp-group-banner { background:var(--gold-bg); border-bottom-color:var(--gold-light); }
+.cmp-group-title { font-size:12.5px; font-weight:600; color:var(--blue-darker); letter-spacing:-.005em; }
+.cmp-group.is-s .cmp-group-title { color:var(--gold-dark); }
+.cmp-group-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; flex:1; min-width:120px; }
+.cmp-group-count { font-size:10.5px; font-weight:600; color:var(--gray-600); background:var(--white); padding:2px 8px; border-radius:10px; border:1px solid var(--gray-200); flex-shrink:0; }
+.cmp-group-body { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.cmp-group-col { padding:0; }
+.cmp-group-col-h { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:9px 14px 8px; background:var(--white); }
+.cmp-group-col.is-now .cmp-group-col-h { color:var(--blue); border-bottom:1px solid var(--gray-100); }
+.cmp-group-col.is-now.is-mg-h .cmp-group-col-h { color:var(--gold-dark); }
+.cmp-group-col.is-now.is-hybrid-h .cmp-group-col-h { color:var(--hybrid); }
+.cmp-group-col.is-next .cmp-group-col-h { color:var(--gold-dark); border-bottom:1px solid var(--gray-100); background:var(--gold-bg); }
+.cmp-group-col .comp-row { padding:11px 14px; border-bottom:1px solid var(--gray-100); }
+.cmp-group-col .comp-row:last-child { border-bottom:none; }
+
+/* ── NEXT ROLE ── */
+.nextrole { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 20px; margin-bottom:0; }
+.nextrole-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.nextrole-icon { width:36px; height:36px; border-radius:50%; background:var(--gold-bg); border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; color:var(--gold-dark); flex-shrink:0; }
+.nextrole-h-text { flex:1; min-width:0; }
+.nextrole-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.nextrole-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.nextrole-rule { height:1px; background:var(--gray-100); margin-bottom:14px; }
+.nextrole-path { background:var(--blue); border-radius:var(--radius-sm); padding:18px 20px; position:relative; overflow:hidden; margin-bottom:16px; }
+.nextrole-path.is-mg { background:linear-gradient(135deg,var(--gold-dark) 0%,#6F5430 100%); }
+.nextrole-path.is-hybrid { background:linear-gradient(135deg,var(--hybrid) 0%,#7A4F90 100%); }
+.nextrole-path .blob { background:rgba(255,255,255,0.06); }
+.nextrole-path-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.55); margin-bottom:14px; position:relative; z-index:1; }
+.nextrole-path-flow { display:flex; align-items:center; gap:0; position:relative; z-index:1; flex-wrap:wrap; }
+.nrp-step { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+.nrp-circle { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
+.nrp-circle.current { background:var(--white); color:var(--blue); border:2px solid var(--white); }
+.nrp-circle.current.is-mg-color { color:var(--gold-dark); }
+.nrp-circle.current.is-hybrid-color { color:var(--hybrid); }
+.nrp-circle.next { background:rgba(255,255,255,0.3); color:var(--white); border:2px solid rgba(255,255,255,0.6); }
+.nrp-label { font-size:10.5px; color:var(--white); text-align:center; margin-top:8px; max-width:130px; line-height:1.35; font-weight:500; }
+.nrp-label.next { color:rgba(255,255,255,0.85); }
+.nrp-arrow { width:28px; height:2px; background:rgba(255,255,255,0.45); flex-shrink:0; position:relative; margin-bottom:24px; }
+.nrp-arrow::after { content:''; position:absolute; right:-5px; top:-4px; border-left:8px solid rgba(255,255,255,0.45); border-top:5px solid transparent; border-bottom:5px solid transparent; }
+
+.nextrole-detail { background:var(--gold-bg); border:1px solid var(--gold-light); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:16px 18px 18px; position:relative; overflow:hidden; }
+.nextrole-detail-deco { position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:rgba(201,169,110,0.08); pointer-events:none; }
+.nextrole-detail-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:8px; display:flex; align-items:center; gap:6px; position:relative; z-index:1; }
+.nextrole-detail-arrow { font-size:13px; }
+.nextrole-detail-title { font-size:21px; font-weight:600; color:var(--gray-900); letter-spacing:-.015em; margin-bottom:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; position:relative; z-index:1; }
+.nextrole-level-pill { font-size:10.5px; font-weight:600; color:var(--white); background:var(--gray-900); padding:3px 9px; border-radius:10px; letter-spacing:.02em; }
+.nextrole-detail-desc { font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:14px; max-width:780px; position:relative; z-index:1; }
+.highlights { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; position:relative; z-index:1; }
+.highlight-box { background:var(--white); border:1px solid var(--gold-light); border-radius:var(--radius-sm); padding:11px 12px 12px; font-size:11.5px; color:var(--gray-600); line-height:1.5; }
+.highlight-box::before { content:'→'; color:var(--gold-dark); margin-right:5px; font-weight:600; }
+.highlight-box strong { color:var(--gray-900); font-weight:600; }
+.focus-block { padding-top:12px; border-top:1px dashed var(--gold-light); position:relative; z-index:1; }
+.focus-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:8px; }
+.focus-badges { display:flex; flex-wrap:wrap; gap:7px; }
+.focus-badge { font-size:11.5px; font-weight:500; color:var(--gray-900); background:var(--white); padding:4px 11px; border-radius:14px; border:1px solid var(--gold-light); cursor:default; }
+
+@media (max-width:850px) {
+  .paths-container { grid-template-columns:1fr; }
+  .ld-grid,.ld-grid.cols-2,.cmp-grid-2,.cmp-grid-3 { grid-template-columns:1fr; }
+  .kpi-strip { grid-template-columns:repeat(2,1fr); }
+  .nav-steps, .wynk { grid-template-columns:1fr; }
+  .org-intro { grid-template-columns:1fr; }
+  .highlights { grid-template-columns:repeat(2,1fr); }
+}
+/* ── BRANCHING NEXT ROLE (Player Coach: two paths forward) ── */
+.nextrole-detail.is-branching { padding:14px 14px 16px; }
+.branches-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; position:relative; z-index:1; }
+.branch-card { background:var(--white); border:1px solid var(--gold-light); border-radius:var(--radius-sm); padding:14px 14px 16px; display:flex; flex-direction:column; gap:8px; }
+.branch-card.is-ic { border-top:3px solid var(--blue); }
+.branch-card.is-mg { border-top:3px solid var(--gold); }
+.branch-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--gray-600); }
+.branch-card.is-ic .branch-label { color:var(--blue-dark); }
+.branch-card.is-mg .branch-label { color:var(--gold-dark); }
+.branch-title { font-size:16px; font-weight:600; color:var(--gray-900); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.branch-note { font-size:12px; color:var(--gray-600); font-style:italic; line-height:1.5; }
+.branch-desc { font-size:12.5px; color:var(--gray-600); line-height:1.55; margin:4px 0 2px; }
+.branch-highlights { display:flex; flex-direction:column; gap:6px; }
+.branch-highlights .highlight-box { font-size:11px; border:1px solid var(--gray-200); }
+.branch-cta { margin-top:auto; font-family:var(--font); font-size:11.5px; font-weight:500; padding:8px 12px; border-radius:8px; border:1px solid var(--gold-light); background:var(--white); color:var(--gold-dark); cursor:pointer; transition:all .15s; align-self:flex-start; }
+.branch-cta:hover { background:var(--gold); color:var(--white); border-color:var(--gold); }
+.branch-card.is-ic .branch-cta { border-color:var(--blue-pale); color:var(--blue-dark); }
+.branch-card.is-ic .branch-cta:hover { background:var(--blue); color:var(--white); border-color:var(--blue); }
+
+@media (max-width:850px) {
+  .branches-grid { grid-template-columns:1fr; }
+}
+
+@media (max-width:700px) {
+  .comparison { grid-template-columns:1fr; }
+  .cmp-group-body { grid-template-columns:1fr; }
+  .cmp-group-col.is-next .cmp-group-col-h { border-top:1px solid var(--gray-100); }
+  .header-inner { padding:14px 20px; }
+  .container { padding:16px 16px 40px; }
+  .gate-card { padding:32px 24px 28px; }
+  .panel-hint { display:none; }
+  .kpi-strip { grid-template-columns:1fr; }
+  .hero-title { font-size:24px; }
+  .highlights { grid-template-columns:1fr; }
+  .nextrole-detail-title { font-size:18px; }
+  .curlev, .prog, .nextrole { padding:14px 16px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-bg">
+    <div class="gate-blob gb1"></div><div class="gate-blob gb2"></div><div class="gate-blob gb3"></div>
+    <svg class="gate-deco-tl" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 3 L26 22 L45 24 L26 26 L24 45 L22 26 L3 24 L22 22 Z" stroke="#C9A96E" stroke-width="1" fill="none"/></svg>
+    <svg class="gate-deco-br" width="80" height="40" viewBox="0 0 80 40" fill="none"><path d="M4 20 Q20 4 40 20 Q60 36 76 20" stroke="#C9A96E" stroke-width="1" fill="none"/><path d="M12 28 Q28 12 48 28" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.5"/></svg>
+  </div>
+  <div class="gate-card">
+    <div class="gate-logo">amenitiz</div>
+    <div class="gate-title">Career Compass</div>
+    <div class="gate-sub">Sign in with your Amenitiz email to access your career framework.</div>
+    <div class="gate-field"><label class="gate-label" for="gate-email">Work email</label><input class="gate-input" type="email" id="gate-email" placeholder="you@amenitiz.com" autocomplete="email"></div>
+    <div class="gate-field"><label class="gate-label" for="gate-password">Password</label><input class="gate-input" type="password" id="gate-password" placeholder="••••••••••••" autocomplete="current-password"></div>
+    <div class="gate-error" id="gate-error"></div>
+    <button class="gate-btn" id="gate-submit">Access Career Compass</button>
+    <div class="gate-hint">Access restricted to @amenitiz.com accounts</div>
+  </div>
+</div>
+
+<div id="app">
+<header>
+  <div class="header-bg">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    <svg class="deco-svg" width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M30 4 L32 28 L56 30 L32 32 L30 56 L28 32 L4 30 L28 28 Z" stroke="#C9A96E" stroke-width="1" fill="none" opacity="0.6"/></svg>
+  </div>
+  <div class="header-inner">
+    <div class="logo">amenitiz</div>
+    <div class="header-right">
+      <div class="header-tag">career compass — sales</div>
+      <button class="logout-btn" id="logout-btn">sign out</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="hero-deco" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="58" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.4"/>
+      <circle cx="60" cy="60" r="40" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.3"/>
+      <path d="M60 8 L62 56 L108 60 L62 62 L60 110 L58 62 L12 60 L58 56 Z" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.45"/>
+    </svg>
+    <div class="hero-title">Career Compass — Sales</div>
+    <div class="hero-subtitle">A clear view of where you are in your career, where you can grow next, and what's expected at every step.</div>
+  </div>
+  <div class="hero-rule"></div>
+
+  <!-- HOW TO NAVIGATE -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.3"/><path d="M9 4 L10.5 8 L9 12 L7.5 8 Z" fill="currentColor" opacity="0.6"/></svg></div>
+    <span class="sec-h-label">How to navigate the compass</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="nav-steps">
+    <div class="nav-step"><div class="nav-step-num">1</div><div class="nav-step-body"><strong>Pick your role.</strong> Click any role card in the IC or Manager grid below. The compass adapts to show what's expected at your level.</div></div>
+    <div class="nav-step"><div class="nav-step-num">2</div><div class="nav-step-body"><strong>Explore your path.</strong> See where you are now, what comes next in your career, and which competencies define the progression.</div></div>
+    <div class="nav-step"><div class="nav-step-num">3</div><div class="nav-step-body"><strong>Use the reference.</strong> Level definitions and Core Competencies (universal across Amenitiz) are available in the reference panels below.</div></div>
+  </div>
+
+  <!-- YOUR ORGANIZATIONAL STRUCTURE -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <span class="sec-h-label">Your organizational structure</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="org-intro">
+    <div class="org-intro-card is-ic">
+      <div class="org-intro-title">Individual Contributor (IC)</div>
+      <div class="org-intro-text">Go deep in your craft across 3 specialisations — <strong>SDR</strong> (pipeline generation), <strong>BDR</strong> (full sales cycle), <strong>AE</strong> (closing) — plus the <span class="hybrid-mention">Player Coach</span> hybrid track (50% individual quota + 50% pod leadership). Growth means expanding scope and impact from IC1 (entry) up to IC4 (sub-discipline expert).</div>
+    </div>
+    <div class="org-intro-card is-mg">
+      <div class="org-intro-title">Manager track</div>
+      <div class="org-intro-text">Lead sales teams across the function. From Team Leader (M3 — SDR or AE) to Sales Manager / SDR Manager (M4) to Head of Sales (M5). Growth means people leadership, function strategy and broader org influence.</div>
+    </div>
+  </div>
+  <div class="paths-container" id="pathsContainer"></div>
+
+  <!-- WHAT YOU NEED TO KNOW -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3 L3 15 L9 13 L15 15 L15 3 L9 5 L3 3 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 5 L9 13" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <span class="sec-h-label">What you need to know</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="wynk">
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Level Definition</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Each level (IC1, IC2, M3, etc.) has a clear scope and impact expectation. <strong>Universal across Amenitiz</strong> — an IC3 in Sales maps to an IC3 anywhere else in the company.</div>
+    </div>
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Core Competencies</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Four company-wide behaviours expected of everyone. They appear in every performance review and evolve in expectation as you grow in level.</div>
+    </div>
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Role Competencies</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Specific to your role and track — the technical and leadership skills that define excellence in your discipline. Grouped by type: <strong>Universal, Role-specific, Seniority-gated</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 2) LEVEL DEFINITION -->
+  <div class="panel" id="ldPanel">
+    <div class="panel-header" data-target="ldPanel">
+      <span class="panel-icon">Level Definition</span>
+      <span class="panel-title" id="ldTitle"></span>
+      <span class="panel-hint">click a level on the left, or this header, to open</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body"><div class="panel-inner" id="ldInner"></div></div>
+  </div>
+
+  <!-- 3) CORE COMPETENCIES (collapsible — tabs Core / Manager Persona) -->
+  <div class="panel" id="cmpPanel">
+    <div class="panel-header" data-target="cmpPanel">
+      <span class="panel-icon">Core Competencies</span>
+      <span class="panel-title" id="cmpTitle"></span>
+      <span class="panel-hint">click a tab below to switch</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body"><div class="panel-inner"><div class="cmp-tabs" id="cmpTabs"></div><div id="cmpContents"></div></div></div>
+  </div>
+
+  <!-- 4) ROLE COMPETENCIES — UNDERSTANDING THE TYPES (collapsible) -->
+  <div class="panel" id="typesPanel">
+    <div class="panel-header" data-target="typesPanel">
+      <span class="panel-icon">Role Competencies — Types</span>
+      <span class="panel-title"><span class="panel-title-strong">Understanding the three categories</span> · Universal · Role-specific · Seniority-gated</span>
+      <span class="panel-hint">click to learn how role competencies are grouped</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner">
+        <div class="types-intro">Role competencies are grouped by type to help you understand what's expected universally, what's specific to your craft, and what unlocks as you grow in seniority.</div>
+        <div class="types-grid">
+          <div class="type-card is-u">
+            <div class="type-head"><div class="type-title">The foundations</div><span class="type-tag is-u">Universal</span></div>
+            <div class="type-text">Expected at every role at Amenitiz, regardless of track or seniority. The company's shared baseline — what makes someone effective here, no matter what they do.</div>
+            <div class="type-examples"><strong>Examples:</strong> Customer Centricity · Business Acumen · Operational Excellence</div>
+          </div>
+          <div class="type-card is-r">
+            <div class="type-head"><div class="type-title">Your craft</div><span class="type-tag is-r">Role-specific</span></div>
+            <div class="type-text">The technical and functional skills unique to your discipline. As you grow within a track, you go deeper here — this is what defines your expertise.</div>
+            <div class="type-examples"><strong>Examples:</strong> Cold Outreach & Prospecting · Demo & Discovery · Deal Closing & Negotiation · Team Enablement & Coaching</div>
+          </div>
+          <div class="type-card is-s">
+            <div class="type-head"><div class="type-title">Leadership edge</div><span class="type-tag is-s">Seniority-gated</span></div>
+            <div class="type-text">Unlock as you grow into broader scope — typically from IC3 upward. About influence, mentorship and strategy. Often the difference between executing well and leading a function.</div>
+            <div class="type-examples"><strong>Examples:</strong> Pipeline Management · Pipeline Forecasting · Market Knowledge · CRM & Data Discipline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5) YOUR CURRENT LEVEL (with embedded KPI/timeline + gate banner) -->
+  <div class="curlev" id="curlev">
+    <div class="curlev-h">
+      <div class="curlev-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2" fill="currentColor"/></svg></div>
+      <div class="curlev-h-text">
+        <div class="curlev-h-title">Your current level</div>
+        <div class="curlev-h-sub">Where you are today</div>
+      </div>
+    </div>
+    <div class="curlev-rule"></div>
+    <!-- KPI/Timeline strip (Sales-specific) -->
+    <div class="kpi-strip" id="kpiStrip"></div>
+    <!-- Gate banner (for aspirational/upmarket roles) -->
+    <div class="gate-banner" id="gateBanner" style="display:none">
+      <div class="gate-banner-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="gate-banner-text">
+        <div class="gate-banner-title" id="gateBannerTitle"></div>
+        <div class="gate-banner-body" id="gateBannerBody"></div>
+      </div>
+    </div>
+    <!-- Progression pill (PROGRESSION / OPTIONAL PATHS / TOP OF TRACK) -->
+    <div class="curlev-card" id="curlevCard"></div>
+  </div>
+
+  <!-- 6) YOUR PROGRESSION PATH (grouped by type) -->
+  <div class="prog">
+    <div class="prog-h">
+      <div class="prog-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 14 L5 10 L8 12 L11 6 L14 8 L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="prog-h-text">
+        <div class="prog-h-title">Your progression path</div>
+        <div class="prog-h-sub">What you do now and what comes next at each competency</div>
+      </div>
+    </div>
+    <div class="prog-rule"></div>
+    <div class="prog-intro">These are the specific skills and behaviours we expect at your role. Each competency shows where you are now and what's expected at the next level. Used in performance reviews alongside Core Competencies.</div>
+    <div class="prog-types-link" onclick="document.getElementById('typesPanel').classList.add('is-open'); document.getElementById('typesPanel').scrollIntoView({behavior:'smooth',block:'start'});">
+      <span class="prog-types-pill">Role Competencies — Understanding the Types</span>
+      <span class="prog-types-hint">— tap to see how competencies are grouped</span>
+    </div>
+    <div id="progGroups"></div>
+  </div>
+
+  <!-- 7) YOUR NEXT ROLE -->
+  <div class="nextrole" id="nextroleBlock">
+    <div class="nextrole-h">
+      <div class="nextrole-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9 L14 9 M10 5 L14 9 L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="nextrole-h-text">
+        <div class="nextrole-h-title">Your next role</div>
+        <div class="nextrole-h-sub">Ready to look ahead? Here's the big picture of what changes</div>
+      </div>
+    </div>
+    <div class="nextrole-rule"></div>
+    <div class="nextrole-path" id="nextrolePath"></div>
+    <div class="nextrole-detail" id="nextroleDetail"></div>
+  </div>
+
+  <!-- 8) YOUR FULL CAREER PATH (moved below "Your next role") -->
+  <div class="sec-h" style="margin-top:22px;">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9 L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="white"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="currentColor"/><circle cx="14.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="white"/></svg></div>
+    <span class="sec-h-label">Your full career path</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="journey-card" id="journeyCard">
+    <div class="blob jb1"></div><div class="blob jb2"></div>
+    <svg class="journey-deco" width="50" height="50" viewBox="0 0 50 50" fill="none"><path d="M10 25 Q18 8 25 25 Q32 42 40 25" stroke="#C9A96E" stroke-width="1.2" fill="none"/><path d="M15 35 Q22 18 30 35" stroke="#C9A96E" stroke-width="1" fill="none" opacity="0.5"/></svg>
+    <div class="journey-label">all stops on your track — click any step to jump there</div>
+    <div class="journey" id="journey"></div>
+    <div class="paths-row" id="pathsRow" style="display:none"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// ── AUTH ──
+const PASS='Raisethebar', DOMAIN='@amenitiz.com', SESSION_KEY='cc_sales_auth';
+function checkSession() { return sessionStorage.getItem(SESSION_KEY)==='1'; }
+function unlock() { sessionStorage.setItem(SESSION_KEY,'1'); document.getElementById('gate').classList.add('hidden'); document.getElementById('app').classList.add('visible'); }
+function lock() { sessionStorage.removeItem(SESSION_KEY); document.getElementById('gate').classList.remove('hidden'); document.getElementById('app').classList.remove('visible'); document.getElementById('gate-email').value=''; document.getElementById('gate-password').value=''; document.getElementById('gate-error').textContent=''; }
+document.getElementById('gate-submit').addEventListener('click', function() {
+  const email=document.getElementById('gate-email').value.trim().toLowerCase();
+  const pass=document.getElementById('gate-password').value;
+  const errEl=document.getElementById('gate-error'), emailEl=document.getElementById('gate-email'), passEl=document.getElementById('gate-password');
+  emailEl.classList.remove('error'); passEl.classList.remove('error'); errEl.textContent='';
+  if (!email.endsWith(DOMAIN)) { emailEl.classList.add('error'); errEl.textContent='Please use your @amenitiz.com email address.'; return; }
+  if (pass!==PASS) { passEl.classList.add('error'); errEl.textContent='Incorrect password. Please try again.'; return; }
+  unlock();
+});
+['gate-email','gate-password'].forEach(id => { document.getElementById(id).addEventListener('keydown', function(e) { if (e.key==='Enter') document.getElementById('gate-submit').click(); }); });
+document.getElementById('logout-btn').addEventListener('click', lock);
+if (checkSession()) unlock();
+
+// ── DATA (v4.1) ──
+const roles = {
+  "ic3sdr": {"label": "Sr SDR", "level": "IC2", "track": "IC", "nextId": "ic3bdr", "nextLabel": "BDR", "nextLevel": "IC2", "journeyIds": ["ic1sdr", "ic3sdr", "ic3bdr", "ic4srbdr", "ic4ae", "ic5srae", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 6", "leads": "100% Outbound (cold calling)", "mrr": "1,050 EUR × 110%", "activity": "2.5h calls · 20 conversations/day"}, "lateral": {"targetId": "ic3bdr", "label": "BDR (IC2) — same level, full sales cycle ownership end-to-end"}, "summary": "Drives strategic outbound pipeline growth across higher-value segments. Designs and tests outreach strategies, mentors junior SDRs, and contributes to ICP refinement with Marketing and RevOps.", "paths": [{"id": "ic4ae", "note": "Closing focus"}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Anticipates prospect needs and builds genuine trust. Goes beyond the script to understand business context and create meaningful conversations.", "next": "Ensures the entire SDR team approaches prospects with empathy and genuine curiosity. Coaches on customer-first prospecting."}, {"name": "Business Acumen", "type": "U", "now": "Applies SaaS metrics to refine outbound strategy. Understands the commercial impact of pipeline quality on the business.", "next": "Uses business acumen to contribute to quarterly outbound planning. Identifies strategic market opportunities."}, {"name": "Operational Excellence", "type": "U", "now": "Optimises own prospecting workflows. Identifies inefficiencies and implements improvements before team rollout.", "next": "Monitors team-level efficiency and drives systematic improvements. Defines processes for the entire SDR team."}, {"name": "Cold Outreach & Prospecting", "type": "R", "now": "Designs and tests custom cadences and messaging frameworks across segments. Targets higher-value segments and strategic partnerships.", "next": "Defines the outbound prospecting strategy and playbook for the SDR team. Sets direction for market segment approach."}, {"name": "Pipeline Management", "type": "S", "now": "Owns top-of-funnel pipeline quality. Optimises conversion processes and ensures clean handovers to AEs.", "next": "Oversees full SDR pipeline health. Removes systemic bottlenecks. Mentors the team on pipeline discipline."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Contributes to top-of-funnel forecasts with accuracy. Provides structured insights on lead quality to the SDR Manager.", "next": "Owns SDR-level pipeline forecasting accuracy. Analyses pipeline data to identify trends, risks and opportunities."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Onboards and shadows new SDRs. Runs call reviews and shares best practices.", "next": "Builds a coaching and development culture. Develops Team Leads. Invests in long-term SDR growth."}, {"name": "Market Knowledge", "type": "S", "now": "Analyses market dynamics to refine prospecting strategies. Uses competitor insights to differentiate messaging.", "next": "Adapts SDR strategy to market changes. Brings competitor insights to go-to-market decisions."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Uses CRM strategically to track performance patterns. Proposes workflow improvements.", "next": "Defines CRM usage standards and reporting frameworks for the team."}]},
+  "coach": {"label": "SDR Player Coach", "level": "IC2", "track": "IC / Hybrid", "nextId": "m3sdr", "nextLabel": "SDR Team Leader", "nextLevel": "M3", "nextOptions": [
+    {"id": "ic3sdr", "label": "Sr SDR", "level": "IC2", "track": "IC", "note": "Return to a pure individual-contributor role — strategic outbound, no team-leadership scope.", "highlights": [
+      "You drop the <strong>50% pod-coaching load</strong> and refocus on <strong>full individual outbound quota</strong>",
+      "Scope shifts from <strong>pod of 5 SDRs</strong> to <strong>your own strategic prospecting</strong>"
+    ]},
+    {"id": "m3sdr", "label": "SDR Team Leader", "level": "M3", "track": "Manager", "note": "Step fully into management — drop the individual quota, own a full SDR team.", "highlights": [
+      "You drop the <strong>individual quota</strong> and own <strong>team performance end-to-end</strong>",
+      "Scope expands from <strong>pod of 5</strong> to <strong>a full SDR team with structured coaching cycles</strong>"
+    ]}
+  ], "journeyIds": ["ic3sdr", "coach", "m3sdr", "m4", "m5"], "kpi": {"timeline": "From Sr SDR", "leads": "50% individual outbound quota", "mrr": "50% individual + 50% team pod", "activity": "Pod of max 5 SDRs"}, "lateral": {"targetId": "ic3sdr", "label": "Sr SDR (IC2) — same level, pure individual contributor without people-leadership"}, "summary": "Hybrid 50-50 role: carries an individual outbound target while leading a small, high-focus SDR pod. Leads from the front. The fastest path to sales leadership at Amenitiz.", "paths": [{"id": "m3sdr", "note": ""}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Coaches SDRs to approach every prospect with genuine curiosity and empathy. Models customer-first communication in daily outreach and leads by example on the floor.", "next": "Ensures the team maintains a customer-first approach. Models empathy and value-focused communication across the pod."}, {"name": "Business Acumen", "type": "U", "now": "Uses SaaS and hospitality metrics to evaluate SDR performance and coach on pipeline impact. Understands how outbound activity drives revenue.", "next": "Applies metrics to guide full-cycle deal strategy and pipeline management. Links coaching actions to revenue outcomes."}, {"name": "Operational Excellence", "type": "U", "now": "Manages own 50% individual outbound quota while maintaining rigorous coaching routines, reporting cadences and team performance tracking.", "next": "Drives process improvements across the pod. Contributes to playbook evolution and outbound best practices."}, {"name": "Cold Outreach & Prospecting", "type": "R", "now": "Carries an individual outbound target (50% of SDR quota). Designs cadences and messaging frameworks. Leads from the front to model execution standards for the pod.", "next": "Owns the full pipeline from first touch to close. Runs demos and manages the end-to-end sales cycle independently."}, {"name": "Team Enablement & Coaching", "type": "R", "now": "Leads a pod of up to 5 SDRs. Runs structured weekly 1-to-1s, live call shadowing, role plays and objection drills. Acts as the primary source of performance insight for the Head of Sales.", "next": "Builds a coaching and development culture across a full team. Develops SDRs and Team Leads consistently."}, {"name": "Performance Reporting", "type": "R", "now": "Tracks and reports activity vs results, conversion gaps and skill gaps to the Head of Sales. Translates raw performance data into targeted coaching actions.", "next": "Monitors individual SDR metrics across a full team. Identifies systemic gaps and intervenes proactively."}, {"name": "Pipeline Management", "type": "S", "now": "Owns top-of-funnel pipeline quality for the pod. Ensures clean handovers to AEs and consistent CRM hygiene across the team.", "next": "Manages the full sales cycle pipeline end-to-end. Ensures deal progression and forecast accuracy independently."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Maintains own CRM accuracy while enforcing team-level data hygiene standards. Uses data patterns to direct coaching priorities.", "next": "Uses CRM strategically for full-cycle deal tracking. Contributes to forecasting best practices."}, {"name": "Market Knowledge", "type": "S", "now": "Uses competitor and market insights to sharpen SDR messaging. Keeps the pod current on industry dynamics and Amenitiz positioning.", "next": "Applies market knowledge to refine demo positioning and closing strategies on complex deals."}]},
+  "ic3bdr": {"label": "BDR", "level": "IC2", "track": "IC", "nextId": "ic4srbdr", "nextLabel": "Sr BDR", "nextLevel": "IC3", "journeyIds": ["ic3sdr", "ic3bdr", "ic4srbdr", "m3sdr", "m4", "m5"], "kpi": {"timeline": "Month 12", "leads": "Inbound + Outbound", "mrr": "830 EUR", "activity": "1.5h calls · 10 conv · 15 emails · 2.8% Win Rate E2E"}, "lateral": {"targetId": "ic3sdr", "label": "Sr SDR (IC2) — same level, strategic outbound + junior SDR mentoring"}, "summary": "Owns the full sales cycle — from first outbound touch to a signed deal. Not a meeting-booking role. You prospect, run demos, and close. End-to-end ownership of pipeline, conversion rates and revenue contribution.", "paths": [{"id": "ic4ae", "note": "AE track — closing focus on SDR-sourced pipeline"}], "competencies": [{"name": "Cold Outreach & Prospecting", "type": "R", "now": "Executes high-volume outbound (calls, emails, chat) to generate own pipeline from scratch. Maintains consistent activity levels and builds top-of-funnel independently.", "next": "Designs and tests custom cadences and messaging frameworks across segments. Targets higher-value segments and strategic accounts."}, {"name": "Demo & Discovery", "type": "R", "now": "Runs structured, tailored demos connected to each prospect's specific pain points. Conducts deep discovery to qualify fit and drive urgency to close.", "next": "Applied to complex, multi-stakeholder, high-revenue deals. Coaches junior BDRs on demo quality and discovery depth."}, {"name": "Deal Closing & Negotiation", "type": "R", "now": "Leads negotiation of deal terms, pricing and objections independently. Creates urgency where it is earned. Closes the full cycle without hand-off.", "next": "Applied to high-value, multi-stakeholder deals. Drives negotiation strategy and contributes to pricing decisions."}, {"name": "Customer Centricity", "type": "U", "now": "Builds genuine relationships with prospects across the full sales cycle. Connects product value to specific business context at every stage — from first call to close.", "next": "Manages complex, high-value accounts with multi-stakeholder dynamics. Mentors junior BDRs on consultative selling."}, {"name": "Business Acumen", "type": "U", "now": "Links deal outcomes to customer business objectives. Uses SaaS and hospitality metrics to guide closing strategy and prioritise pipeline.", "next": "Understands multi-stakeholder business context in complex organisations. Shapes deal strategy at executive level."}, {"name": "Operational Excellence", "type": "U", "now": "Manages the full sales cycle with rigour — prospecting, demos, pipeline and close. Maintains CRM accuracy and consistent follow-up discipline.", "next": "Same rigour on more complex deals. Drives process improvements and contributes to full-cycle playbook evolution."}, {"name": "Pipeline Management", "type": "S", "now": "Builds and manages own full-funnel pipeline in HubSpot. Ensures deal progression, accurate stage updates and no follow-up slips.", "next": "Same plus oversees pipeline on strategic deals. Supports forecasting and mentors peers on pipeline discipline."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Maintains accurate CRM data to support reliable pipeline forecasting. Flags risks and opportunities proactively.", "next": "Supports team-level forecasting accuracy. Identifies risks early and escalates proactively."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Shares market feedback, objection patterns and competitive intel with peers and leadership. Supports junior BDRs informally.", "next": "Provides structured mentoring to junior BDRs. Leads enablement initiatives and special projects."}, {"name": "Market Knowledge", "type": "S", "now": "Understands the hospitality tech landscape and competitive positioning. Uses market insights to sharpen demo positioning and handle competitor objections.", "next": "Uses market insights to contribute to GTM strategy. Identifies emerging high-value segments."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Maintains CRM accuracy for full-cycle tracking. Ensures all deal stages, notes and forecasts are always up to date in HubSpot.", "next": "Same plus contributes to CRM hygiene best practices and supports team-level forecasting."}]},
+  "ic4ae": {"label": "Account Executive", "level": "IC3", "track": "IC", "nextId": "ic5srae", "nextLabel": "Sr Account Executive", "nextLevel": "IC4", "journeyIds": ["ic3sdr", "ic4ae", "ic5srae", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 12", "leads": "75% SDR-sourced + 25% self-gen", "mrr": "75% SDR-sourced + 25% self-gen", "activity": "Full cycle · demos to close"}, "lateral": {"targetId": "ic4srbdr", "label": "Sr BDR (IC3) — same level, full-cycle ownership on strategic accounts"}, "summary": "Reachable from Sr SDR, BDR or Sr BDR. Converts qualified leads into paying customers through tailored demos, deep discovery and consultative closing. Owns the full sales cycle from demo to close independently.", "paths": [], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Champions customer needs throughout the full sales cycle. Connects prospect pain points to product solutions in a genuinely consultative way.", "next": "Builds long-term strategic relationships with decision-makers in complex, high-revenue accounts."}, {"name": "Business Acumen", "type": "U", "now": "Links deal outcomes to customer business objectives. Uses this to guide closing strategy.", "next": "Understands multi-stakeholder business context in complex organisations. Shapes deal strategy at executive level."}, {"name": "Operational Excellence", "type": "U", "now": "Manages the full sales cycle with rigour. Maintains CRM accuracy and ensures consistent follow-up discipline.", "next": "Same rigour on more complex deals. Additionally drives process improvements and contributes to playbook evolution."}, {"name": "Demo & Discovery", "type": "R", "now": "Conducts tailored demos and deep discovery. Handles objections and closes deals independently.", "next": "Applied to complex, multi-stakeholder, high-revenue deals. Coaches junior AEs on demo quality."}, {"name": "Deal Closing & Negotiation", "type": "R", "now": "Leads negotiation of deal terms, pricing and re-negotiation. Manages stakeholder resistance and closes independently.", "next": "Applied to high-value, multi-stakeholder deals. Drives negotiation strategy and contributes to pricing decisions."}, {"name": "Pipeline Management", "type": "S", "now": "Owns full funnel from demo to close. Ensures deal progression and CRM accuracy.", "next": "Same plus oversees pipeline on strategic deals and mentors peers on pipeline discipline."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Maintains accurate CRM data to support reliable pipeline forecasting.", "next": "Supports team-level forecasting. Coaches AEs on forecast discipline."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Supports AE peers with feedback on demos and objection handling.", "next": "Provides structured mentoring to junior AEs. Leads team enablement initiatives and special projects."}, {"name": "Market Knowledge", "type": "S", "now": "Analyses market dynamics to sharpen positioning and handle competitor objections during demos.", "next": "Uses market insights to contribute to GTM strategy. Identifies emerging segments."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Maintains CRM accuracy for full-cycle tracking. Ensures all deal stages and notes are always up to date.", "next": "Same plus contributes to CRM hygiene best practices and supports team-level forecasting."}]},
+  "ic4srbdr": {"label": "Sr BDR", "level": "IC3", "track": "IC", "nextId": "ic4ae", "nextLabel": "Account Executive", "nextLevel": "IC3", "journeyIds": ["ic3bdr", "ic4srbdr", "ic4ae", "ic5srae", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 18+", "leads": "Inbound + Outbound", "mrr": "1,190 EUR", "activity": "1.7h calls · 12 conv · 20 emails · 4.0% Win Rate E2E"}, "lateral": {"targetId": "ic4ae", "label": "Account Executive (IC3) — same level, closing focus on SDR-sourced pipeline"}, "summary": "Owns the full sales cycle on complex, high-revenue and multi-stakeholder deals. Same core work as BDR but on more strategic accounts. Mentors junior BDRs and contributes to sales strategy.", "paths": [{"id": "m3sdr", "note": "Move into management"}], "competencies": [{"name": "Cold Outreach & Prospecting", "type": "R", "now": "Designs and tests custom cadences and messaging frameworks across segments. Targets higher-value segments and strategic accounts.", "next": "Defines the outbound prospecting strategy and playbook. Sets direction for market segment approach."}, {"name": "Demo & Discovery", "type": "R", "now": "Applied to complex, multi-stakeholder, high-revenue deals. Coaches junior BDRs on demo quality and discovery depth.", "next": "Coaches the team on demo quality and discovery depth. Reviews recordings and provides structured feedback."}, {"name": "Deal Closing & Negotiation", "type": "R", "now": "Applied to high-value, multi-stakeholder deals. Drives negotiation strategy and contributes to pricing decisions.", "next": "Guides team members in client negotiations. Runs post-deal debriefs and coaches on complex objection handling."}, {"name": "Customer Centricity", "type": "U", "now": "Manages complex, high-value accounts with multi-stakeholder dynamics. Builds long-term relationships with decision-makers and mentors junior BDRs on consultative selling.", "next": "Ensures the team maintains a customer-first approach. Models empathy and value-focused communication in coaching."}, {"name": "Business Acumen", "type": "U", "now": "Understands multi-stakeholder business context in complex organisations. Shapes deal strategy at executive level.", "next": "Applies SaaS metrics in day-to-day team decisions. Fully grasps company operations and structure."}, {"name": "Operational Excellence", "type": "U", "now": "Same rigour as BDR on more complex deals. Drives process improvements and contributes to full-cycle playbook evolution.", "next": "Monitors team efficiency. Identifies bottlenecks in the pipeline and implements scalable improvements."}, {"name": "Pipeline Management", "type": "S", "now": "Same as BDR plus oversees pipeline on strategic deals. Supports forecasting and mentors peers on pipeline discipline.", "next": "Guides team in full-funnel pipeline management. Ensures deal progression and CRM accuracy across the team."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Supports team-level forecasting accuracy. Identifies risks early and escalates proactively.", "next": "Monitors team pipeline and flags risks. Ensures CRM accuracy for team-level forecasting."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Provides structured mentoring to junior BDRs. Leads enablement initiatives and special projects. Contributes to playbook and training standards.", "next": "Builds a coaching and development culture. Develops the team consistently. Invests in long-term growth."}, {"name": "Market Knowledge", "type": "S", "now": "Uses market insights to contribute to GTM strategy. Identifies emerging high-value segments.", "next": "Uses market insights to guide team briefings. Ensures the team is current on competitors and industry trends."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Same as BDR plus contributes to CRM hygiene best practices and supports team-level forecasting.", "next": "Ensures consistent CRM usage across the team. Reviews data quality and coaches on hygiene best practices."}]},
+  "ic5srae": {"label": "Sr Account Executive", "level": "IC4", "track": "IC", "nextId": "m3ae", "nextLabel": "AE Team Leader", "nextLevel": "M3", "journeyIds": ["ic4ae", "ic5srae", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 18+", "leads": "75% SDR-sourced + 25% self-gen", "mrr": "Complex deals + mentorship", "activity": "Strategic accounts · peer mentoring"}, "lateral": null, "summary": "Owns the full sales cycle on the most complex, high-revenue and multi-stakeholder deals. Same core work as the AE but applied to strategic accounts where deal complexity, stakeholder dynamics and executive conversations require senior judgement. Acts as the AE team's reference on craft excellence — mentors junior AEs, contributes to playbook evolution and brings structured field insights to leadership.", "paths": [{"id": "m3ae", "note": "Step into management"}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Builds long-term, strategic relationships with decision-makers in complex, high-revenue accounts. Acts as the AE team's reference for consultative selling. Translates customer insights into structured feedback for Product and GTM.", "next": "Ensures AEs adopt a consultative, customer-first approach across the team. Models empathy and needs-based selling. Builds a customer-first culture within the AE team."}, {"name": "Business Acumen", "type": "U", "now": "Navigates multi-stakeholder business context in complex organisations. Speaks confidently with C-level decision-makers. Connects customer business priorities to long-term value and ROI. Shapes deal strategy at executive level.", "next": "Applies SaaS metrics in day-to-day team decisions. Fully grasps company operations and structure. Integrates team performance into revenue reporting."}, {"name": "Operational Excellence", "type": "U", "now": "Maintains exceptional rigour across complex, multi-stakeholder deals. Drives process improvements, contributes to objection libraries and playbook evolution. Shares best practices that lift the entire AE team.", "next": "Monitors team efficiency. Identifies bottlenecks in the demo-to-close process and implements scalable improvements across the team."}, {"name": "Demo & Discovery", "type": "R", "now": "Runs demos and discovery sessions on the most complex, multi-stakeholder deals. Customises positioning for executive audiences and procurement. Coaches junior AEs on demo quality and discovery depth through structured shadowing and feedback.", "next": "Coaches the team on demo quality and discovery depth. Reviews demo recordings, defines quality standards and runs structured feedback sessions."}, {"name": "Deal Closing & Negotiation", "type": "R", "now": "Owns negotiation strategy on the highest-value, multi-stakeholder deals. Navigates procurement, legal and executive sign-off independently. Contributes to pricing decisions and shapes how the team handles complex commercial terms.", "next": "Guides AEs in client negotiations. Runs post-deal debriefs and coaches on complex objection handling. Contributes to pricing strategy at team level."}, {"name": "Performance Optimization", "type": "R", "now": "Monitors own performance metrics rigorously (win rate, conversion, deal size, sales cycle length). Identifies personal patterns and self-corrects. Shares performance insights with the AE Team Leader to inform team-level coaching.", "next": "Monitors individual AE metrics across the team. Identifies gaps and intervenes with targeted coaching. Defines AE team KPIs and processes."}, {"name": "Cross-functional Leadership", "type": "R", "now": "Collaborates closely with RevOps, CS and Marketing on strategic accounts. Brings structured AE feedback into product and GTM discussions. Acts as a trusted voice across functions on what is working in the field.", "next": "Leads cross-functional initiatives backed by data. Represents the AE team in RevOps, Marketing and CS conversations and aligns priorities across teams."}, {"name": "Pipeline Management", "type": "S", "now": "Owns pipeline discipline on strategic, high-value deals. Mentors AE peers on pipeline hygiene, deal progression and forecast accuracy. Spots systemic gaps and surfaces them to the AE Team Leader.", "next": "Guides AEs in full-funnel pipeline management. Ensures deal progression and CRM accuracy across the team."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Forecasts own pipeline with high accuracy. Supports team-level forecasting by sharing patterns from strategic deals. Identifies risks and opportunities early and escalates them with structured context.", "next": "Monitors team pipeline and flags risks to the AE Manager. Ensures CRM accuracy for team-level forecasting."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Provides structured mentoring to junior AEs through 1-to-1s, call reviews and role plays. Leads enablement initiatives — playbook updates, objection libraries, demo standards. Acts as the AE team's reference for craft excellence.", "next": "Builds a coaching and development culture across the team. Develops AEs consistently and invests in long-term growth."}, {"name": "Market Knowledge", "type": "S", "now": "Uses competitor and market insights to sharpen positioning on strategic deals. Identifies emerging high-value segments and brings structured intelligence to GTM discussions with Marketing and the Head of Sales.", "next": "Uses market insights to guide team briefings. Ensures AEs are up to date on competitors and industry trends."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Maintains exemplary CRM hygiene across complex, multi-stakeholder deals. Defines best practices for documenting strategic accounts. Supports team-level forecasting through clean, accurate data.", "next": "Ensures consistent CRM usage across the AE team. Reviews deal data quality and coaches on accuracy."}]},
+  "m3sdr": {"label": "SDR Team Leader", "level": "M3", "track": "Manager", "nextId": "m4", "nextLabel": "Sales Manager", "nextLevel": "M4", "journeyIds": ["ic3sdr", "m3sdr", "m4", "m5"], "kpi": {"timeline": "Month 24–30", "leads": "N/A", "mrr": "Team target + personal quota", "activity": "Team coaching + own pipeline"}, "lateral": null, "summary": "Supports the Sales Manager in driving SDR team success. Provides hands-on coaching, tracks performance metrics and ensures best practices are followed. Splits time between management and delivery.", "paths": [{"id": "m4sdr", "note": ""}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Ensures the team maintains a customer-first approach. Models empathy and value-focused communication in coaching.", "next": "Builds a customer-first culture within the SDR team. Ensures prospect insights feed back into outreach strategy."}, {"name": "Business Acumen", "type": "U", "now": "Applies SaaS metrics in day-to-day team decisions. Fully grasps company operations and structure.", "next": "Integrates SaaS metrics into team planning and pipeline reporting. Understands broader implications of SDR performance."}, {"name": "Operational Excellence", "type": "U", "now": "Monitors team operational efficiency. Identifies process gaps in outreach workflows and implements improvements.", "next": "Defines and optimises SDR team workflows. Identifies systemic bottlenecks and implements scalable improvements."}, {"name": "Cold Outreach & Prospecting", "type": "R", "now": "Coaches SDRs on outbound technique, messaging quality and cadence execution. Reviews outreach and provides structured feedback.", "next": "Defines the outbound prospecting strategy and playbook. Monitors messaging quality and tests new approaches."}, {"name": "Performance Optimization", "type": "R", "now": "Monitors individual SDR metrics (conversion, activity, CRM quality). Identifies gaps and intervenes with targeted coaching.", "next": "Defines SDR team KPIs and processes. Analyses performance data to identify systemic gaps."}, {"name": "Planning & Execution", "type": "R", "now": "Creates detailed plans for team coaching cycles. Ensures timely execution of outbound initiatives.", "next": "Develops quarterly outbound plans aligned with pipeline targets. Adjusts priorities based on performance data."}, {"name": "Cross-functional Leadership", "type": "R", "now": "Collaborates with AE Team Leads and RevOps to ensure smooth handovers. Brings team feedback to the Sales Manager.", "next": "Actively collaborates with RevOps, Marketing and CS. Leads cross-functional conversations backed by data."}, {"name": "Pipeline Management", "type": "S", "now": "Supports the team in managing early-stage pipeline. Coaches on CRM hygiene and ensures quality handovers to AEs.", "next": "Oversees full SDR pipeline health. Removes systemic bottlenecks. Mentors Team Leads on pipeline discipline."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Monitors team pipeline activity and flags risks to the Sales Manager.", "next": "Owns SDR-level pipeline forecasting accuracy. Analyses pipeline data to identify trends and risks."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Onboards new SDRs and runs structured coaching sessions. Hosts call reviews and shares best practices.", "next": "Builds a coaching and development culture. Develops Team Leads. Invests in long-term SDR growth."}, {"name": "Market Knowledge", "type": "S", "now": "Uses market insights to guide team briefings. Ensures the team is up to date on competitors and industry trends.", "next": "Analyses market dynamics to adapt SDR strategy. Collaborates with Marketing on ICP and lead quality."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Ensures consistent CRM usage across the team. Reviews data quality and coaches on hygiene best practices.", "next": "Defines CRM usage standards and reporting frameworks. Ensures data integrity for accurate pipeline forecasting."}]},
+  "m3ae": {"label": "AE Team Leader", "level": "M3", "track": "Manager", "nextId": "m4", "nextLabel": "Sales Manager", "nextLevel": "M4", "journeyIds": ["ic5srae", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 24–30", "leads": "N/A", "mrr": "Team target + personal quota", "activity": "Team coaching + own pipeline"}, "lateral": null, "summary": "Supports the Sales Manager in driving AE team success. Acts as mentor and coach to improve sales performance, refine strategies and ensure team alignment with business goals.", "paths": [{"id": "m4", "note": ""}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Ensures AEs adopt a consultative, customer-first approach. Coaches on active listening and needs-based selling.", "next": "Builds a customer-first culture within the AE team. Ensures customer insights feed back into sales strategy."}, {"name": "Business Acumen", "type": "U", "now": "Applies SaaS metrics in day-to-day team decisions. Fully grasps company operations and structure.", "next": "Integrates SaaS metrics into team planning and revenue reporting. Understands broader implications of AE performance."}, {"name": "Operational Excellence", "type": "U", "now": "Monitors team efficiency. Identifies bottlenecks in the demo-to-close process and implements improvements.", "next": "Defines and optimises AE team workflows. Identifies systemic bottlenecks and implements scalable improvements."}, {"name": "Demo & Discovery", "type": "R", "now": "Coaches AEs on demo quality, discovery depth and consultative positioning. Reviews demo recordings and provides structured feedback.", "next": "Defines the demo and discovery framework for the team. Works with Product and Marketing on positioning."}, {"name": "Deal Closing & Negotiation", "type": "R", "now": "Guides AEs in client negotiations. Runs post-deal debriefs and coaches on complex objection handling.", "next": "Manages high-value negotiations directly when needed. Mentors AEs on complex deals. Contributes to pricing strategy."}, {"name": "Performance Optimization", "type": "R", "now": "Monitors individual AE metrics (win rate, conversion, deal size). Identifies gaps and intervenes with targeted coaching.", "next": "Defines AE team KPIs and processes. Analyses performance data to identify systemic gaps."}, {"name": "Planning & Execution", "type": "R", "now": "Creates detailed plans for team coaching and AE development. Ensures timely execution of sales initiatives.", "next": "Develops quarterly sales plans aligned with revenue targets. Drives execution and adjusts based on performance data."}, {"name": "Cross-functional Leadership", "type": "R", "now": "Collaborates with RevOps and CS to ensure smooth post-signature handovers. Brings AE feedback to the Sales Manager.", "next": "Actively collaborates with RevOps, Marketing and CS. Leads cross-functional conversations backed by data."}, {"name": "Pipeline Management", "type": "S", "now": "Guides AEs in full-funnel pipeline management. Ensures deal progression and CRM accuracy across the team.", "next": "Oversees full-funnel AE pipeline health. Ensures accurate forecasting. Removes bottlenecks."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Monitors team pipeline and flags risks to the Sales Manager. Ensures CRM accuracy for team-level forecasting.", "next": "Owns AE-level pipeline forecasting accuracy. Analyses deal data to identify risks and opportunities."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Mentors junior AEs through shadowing and call reviews. Helps build a high-performance sales culture.", "next": "Builds a coaching and development culture. Develops Team Leads. Invests in long-term AE growth."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Ensures consistent CRM usage across the AE team. Reviews deal data quality and coaches on accuracy.", "next": "Defines CRM usage standards and reporting frameworks. Ensures data integrity for accurate revenue forecasting."}]},
+  "m4sdr": {"label": "SDR Manager", "level": "M4", "track": "Manager", "nextId": "m5", "nextLabel": "Head of Sales", "nextLevel": "M5", "journeyIds": ["ic3sdr", "m3sdr", "m4sdr", "m5"], "kpi": {"timeline": "Month 30+", "leads": "N/A", "mrr": "N/A", "activity": "Full SDR function ownership"}, "lateral": null, "summary": "Leads the entire SDR function — outbound strategy, team performance and talent development. Owns pipeline generation targets across the SDR team. Works closely with the Sales Manager and AE Team Leaders to ensure top-of-funnel quality and conversion.", "paths": [{"id": "m5", "note": ""}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Champions a prospect-first culture across the SDR function. Ensures outreach quality and messaging reflects genuine customer understanding.", "next": "Embeds customer insights into the overall sales strategy. Ensures all SDR output feeds into broader GTM decisions."}, {"name": "Business Acumen", "type": "U", "now": "Integrates pipeline generation metrics into business planning. Understands the commercial impact of SDR activity on revenue and growth.", "next": "Anticipates the impact of top-of-funnel performance on company revenue. Integrates SDR data into strategic planning."}, {"name": "Operational Excellence", "type": "U", "now": "Defines and optimises SDR workflows, cadences and tooling. Removes systemic bottlenecks. Sets clear standards for volume, quality and CRM usage.", "next": "Sets operational standards for the entire Sales function. Leads efficiency initiatives across the go-to-market organisation."}, {"name": "Cold Outreach & Prospecting", "type": "R", "now": "Defines the outbound prospecting strategy and playbook for the SDR function. Sets direction for ICP, segments and messaging quality. Tests and iterates on cadence approaches.", "next": "Owns the company-wide outbound and market expansion vision."}, {"name": "Performance Optimization", "type": "R", "now": "Defines SDR function KPIs and performance standards. Analyses cross-team data to identify systemic gaps. Holds Team Leads accountable to targets.", "next": "Diagnoses systemic performance issues across the entire Sales function. Develops efficiency frameworks at scale."}, {"name": "Planning & Execution", "type": "R", "now": "Develops quarterly SDR plans aligned with pipeline targets. Adjusts priorities based on cross-team performance data. Coordinates with Marketing on lead generation.", "next": "Drives execution of complex Sales initiatives. Aligns sales plans with company-wide strategic objectives."}, {"name": "Cross-functional Leadership", "type": "R", "now": "Actively collaborates with RevOps, Marketing and AE leadership. Leads cross-functional conversations to ensure pipeline quality and handover standards.", "next": "Leads strategic alignment between Sales, Marketing, Product and CS. Represents the Sales function company-wide."}, {"name": "Pipeline Management", "type": "S", "now": "Oversees full SDR pipeline health. Removes systemic bottlenecks. Ensures accurate top-of-funnel reporting and consistent pipeline discipline across the team.", "next": "Defines pipeline strategy at organisational level. Ensures cross-team forecast accuracy."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Owns SDR-function pipeline forecasting accuracy. Analyses data to identify trends, risks and opportunities. Ensures accurate reporting to the Head of Sales.", "next": "Owns organisation-wide pipeline forecasting accuracy. Integrates sales data into company-level financial planning."}, {"name": "Team Enablement & Coaching", "type": "S", "now": "Develops SDR Team Leaders. Builds a unified coaching culture across the SDR function. Invests in long-term leadership development.", "next": "Champions a coaching culture across the entire Sales function. Develops Managers. Leads Sales learning programmes."}, {"name": "Market Knowledge", "type": "S", "now": "Analyses market dynamics to adapt SDR strategy. Collaborates with Marketing on ICP refinement, lead quality and competitive positioning.", "next": "Uses market insights to shape product and business strategies. Anticipates emerging trends."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Defines CRM usage standards for the SDR function. Ensures data integrity for accurate pipeline forecasting and top-of-funnel reporting.", "next": "Defines the CRM strategy and data governance standards for the entire Sales function."}]},
+  "m4": {"label": "Sales Manager", "level": "M4", "track": "Manager", "nextId": "m5", "nextLabel": "Head of Sales", "nextLevel": "M5", "journeyIds": ["m3sdr", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 30+", "leads": "N/A", "mrr": "Team target only", "activity": "Cross-team: SDR + BDR + AE"}, "lateral": null, "summary": "Leads all sales functions — SDR, BDR and AE — through their Team Leaders. Owns cross-team performance, planning and revenue results. Drives a unified high-performance culture across the entire sales floor.", "paths": [{"id": "m5", "note": ""}], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Builds a customer-first culture across SDR, BDR and AE teams. Ensures prospect and customer insights feed back into outreach strategy, demo approach and product decisions.", "next": "Champions a customer-first culture across the entire Sales function. Customer insights drive strategic decisions on product and GTM."}, {"name": "Business Acumen", "type": "U", "now": "Integrates SaaS and hospitality metrics into cross-team planning and revenue reporting. Understands the broader business implications of SDR, BDR and AE performance on growth.", "next": "Anticipates the impact of the entire Sales function on the business. Integrates SaaS metrics into strategic planning."}, {"name": "Operational Excellence", "type": "U", "now": "Defines and optimises workflows across SDR, BDR and AE teams. Identifies systemic bottlenecks across all functions and implements scalable improvements.", "next": "Sets timelines and ensures delivery of critical initiatives across the Sales function. Leads improvement programmes at organisational level."}, {"name": "Performance Optimization", "type": "R", "now": "Defines KPIs and performance standards across SDR, BDR and AE functions. Analyses cross-team performance data to identify systemic gaps. Holds Team Leads accountable.", "next": "Diagnoses complex systemic performance issues across the entire Sales function. Develops efficiency frameworks at scale."}, {"name": "Team Enablement & Coaching", "type": "R", "now": "Develops SDR Team Leaders, AE Team Leaders and Player Coaches. Builds a unified coaching culture across all sales functions. Invests in long-term leadership development.", "next": "Champions a coaching culture across the entire Sales function. Develops Managers. Leads Sales learning programmes."}, {"name": "Planning & Execution", "type": "R", "now": "Develops quarterly sales plans aligned with revenue targets across all segments and channels. Drives execution and adjusts priorities based on cross-team performance data.", "next": "Drives execution of complex Sales initiatives. Aligns Sales plans with strategic company objectives."}, {"name": "Deal Closing & Negotiation", "type": "R", "now": "Supports SDR, BDR and AE teams in complex negotiations. Steps in directly on high-value or sensitive deals. Coaches on objection handling, pricing decisions and closing strategy.", "next": "Owns organisation-wide negotiations on strategic deals. Influences key stakeholders and aligns deals with long-term business objectives."}, {"name": "Cross-functional Leadership", "type": "R", "now": "Actively collaborates with RevOps, Marketing and CS across SDR, BDR and AE workstreams. Leads cross-functional conversations backed by data from all sales functions.", "next": "Leads strategic alignment between Sales, Marketing, Product and CS. Represents the Sales function company-wide."}, {"name": "Product Influence", "type": "R", "now": "Represents the voice of all sales functions in go-to-market discussions. Brings structured cross-team insights to Marketing and Product.", "next": "Aligns and influences the product roadmap based on market needs. Represents Sales in product strategy at executive level."}, {"name": "Pipeline Management", "type": "S", "now": "Oversees full pipeline health across SDR, BDR and AE functions. Removes systemic bottlenecks. Ensures accurate forecasting and consistent pipeline discipline across all teams.", "next": "Defines pipeline strategy at organisational level. Ensures cross-team forecast accuracy. Sets standards for the entire Sales function."}, {"name": "Pipeline Forecasting", "type": "S", "now": "Owns cross-team pipeline forecasting accuracy across SDR, BDR and AE. Analyses data to identify trends, risks and opportunities across all segments.", "next": "Owns organisation-wide pipeline forecasting accuracy. Integrates sales data into company-level financial planning."}, {"name": "CRM & Data Discipline", "type": "S", "now": "Defines CRM usage standards across all sales functions. Ensures data integrity for accurate revenue forecasting across SDR, BDR and AE pipelines.", "next": "Defines the CRM strategy and data governance standards for the entire Sales function."}, {"name": "Market Knowledge", "type": "S", "now": "Analyses market dynamics to adapt strategy across all sales functions. Collaborates with Marketing on ICP refinement, lead quality and competitive positioning.", "next": "Uses market insights to shape product and business strategies at company level. Anticipates emerging trends."}]},
+  "m5": {"label": "Head of Sales", "level": "M5", "track": "Manager", "nextId": null, "nextLabel": null, "nextLevel": null, "journeyIds": ["m4", "m5"], "kpi": {"timeline": "Month 30+", "leads": "N/A", "mrr": "Org-wide revenue", "activity": "Full go-to-market ownership"}, "lateral": null, "summary": "Owns the entire Sales function — both the <strong>SDR team</strong> (top-of-funnel pipeline generation across inbound and outbound, full-cycle BDRs, and Player Coach) and the <strong>AE team</strong> (closing on qualified pipeline, strategic accounts) — through their respective managers. Drives the <strong>Go-to-Market strategy</strong>: market segmentation, sales motion, pricing positioning, territory design and revenue targets. Translates company strategy into sales execution, ensures seamless handover between prospecting and closing, and partners with Marketing, Product, RevOps and CS to drive predictable revenue growth.", "paths": [], "competencies": [{"name": "Customer Centricity", "type": "U", "now": "Champions a customer-first culture across both the SDR team and the AE team. Customer insights drive strategic decisions on GTM, product priorities and sales motion.", "next": "—"}, {"name": "Business Acumen & GTM Strategy", "type": "U", "now": "Owns the <strong>Go-to-Market strategy</strong> for Amenitiz: market segmentation, sales motion, pricing positioning, territory design, revenue targets. Anticipates the impact of Sales performance on the business and integrates SaaS metrics (ACV, LTV, payback period, conversion rates) into strategic planning.", "next": "—"}, {"name": "Operational Excellence", "type": "U", "now": "Sets operational standards across both SDR and AE teams. Ensures consistent processes, tooling and KPIs across the full revenue funnel. Leads improvement initiatives that lift performance across the function.", "next": "—"}, {"name": "Cross-Team Sales Leadership", "type": "R", "now": "<strong>Direct accountability for both the SDR team and the AE team</strong>, through the SDR Manager and the Sales Manager / AE Team Leader. Aligns top-of-funnel targets (SDR pipeline generation) with bottom-of-funnel capacity (AE closing). Ensures seamless handover between SDRs and AEs and resolves cross-team friction quickly.", "next": "—"}, {"name": "Cold Outreach & Prospecting Strategy", "type": "R", "now": "Sets the outbound strategy for the SDR team — segmentation, ICP, cadence design, channel mix. Reviews top-of-funnel performance weekly with the SDR Manager and intervenes when conversion or activity drops.", "next": "—"}, {"name": "Closing Excellence", "type": "R", "now": "Owns the closing motion for the AE team — discovery quality, demo quality, negotiation playbook, deal review process. Reviews win rate, sales cycle length and deal size with the Sales Manager and intervenes on systemic issues.", "next": "—"}, {"name": "Performance Optimization (Full Funnel)", "type": "R", "now": "Owns end-to-end revenue funnel performance: top-of-funnel (<strong>SDR team</strong> — pipeline generation, contact rates, MQL→SQL conversion) and bottom-of-funnel (<strong>AE team</strong> — win rate, sales velocity, deal size). Diagnoses systemic issues across the full GTM motion and prioritises fixes by revenue impact.", "next": "—"}, {"name": "Planning & Execution", "type": "R", "now": "Owns end-to-end GTM planning — SDR top-of-funnel targets, AE quota setting, headcount strategy, territory design, ramp planning. Aligns capacity across both teams to ensure pipeline supply matches closing capacity.", "next": "—"}, {"name": "Cross-functional Partnership", "type": "R", "now": "Represents the Sales function with Marketing (lead gen, content, events), Product (roadmap, packaging), RevOps (tooling, data, processes) and CS (handover, expansion). Drives joint OKRs and shared accountability.", "next": "—"}, {"name": "Pipeline Strategy & Forecasting", "type": "S", "now": "Defines pipeline strategy across both teams — coverage ratios, stage definitions, forecast methodology, weighted forecasting. Ensures forecast accuracy at organisation level and integrates sales data into company-level financial planning.", "next": "—"}, {"name": "Team Development & Sales Leadership", "type": "S", "now": "Develops the next generation of sales leaders — coaches the SDR Manager, Sales Manager / AE Team Leader and Player Coach. Champions a coaching culture across both teams. Owns L&D programmes, hiring strategy and career framework for the entire Sales function.", "next": "—"}, {"name": "Market Knowledge & Competitive Intelligence", "type": "S", "now": "Uses market insights to shape GTM, product and pricing strategies. Anticipates emerging trends, monitors competitive dynamics, and adjusts the sales motion accordingly.", "next": "—"}, {"name": "Data & CRM Governance", "type": "S", "now": "Defines CRM strategy and data governance for the Sales function. Ensures HubSpot is a reliable source of truth for planning, forecasting and reporting across both teams.", "next": "—"}]},
+  "ic1sdr": {"label": "SDR", "level": "IC1", "track": "IC", "nextId": "ic3sdr", "nextLabel": "Sr SDR", "nextLevel": "IC2", "journeyIds": ["ic1sdr", "ic3sdr", "ic4ae", "ic5srae", "m3ae", "m4", "m5"], "kpi": {"timeline": "Month 0–6"}, "lateral": null, "summary": "Entry-level Sales role and the starting point of the IC track in Sales. SDRs work either on <strong>inbound qualification</strong> (converting marketing/web leads into qualified pipeline for AEs) or <strong>outbound prospecting</strong> (cold outreach into target accounts), or a mix of both. Across Month 0–6 you ramp on product, customer, and sales motion. Performance milestones drive progression to Sr SDR (IC2).", "paths": [{"id": "ic3sdr", "note": ""}], "competencies": [{"name": "Solution Selling", "type": "R", "focus": null, "now": "Identifies customer pain points through qualification calls and adapts messaging to spark interest (outbound) or validate fit (inbound), with guidance.", "next": "Conducts deeper discovery independently. Customises messaging across segments and prospect contexts. Mentors junior SDRs on solution-selling fundamentals."}, {"name": "Customer Centricity", "type": "U", "focus": null, "now": "Demonstrates active listening and empathy and addresses immediate needs. Resolves minor conflicts constructively.", "next": "Anticipates prospect needs and builds genuine trust. Goes beyond scripts to understand business context and decision drivers."}, {"name": "Cold Outreach & Prospecting", "type": "R", "focus": "outbound", "now": "Executes prescribed outbound activity (calls, emails, cadences) under coaching. Builds activity discipline and consistency. Hits agreed daily/weekly targets.", "next": "Designs and tests own cadences across segments. Targets higher-value accounts independently. Refines messaging frameworks."}, {"name": "Inbound Qualification", "type": "R", "focus": "inbound", "now": "Qualifies inbound leads using structured frameworks (needs, timing, priorities, blockers). Conducts discovery calls with response-time discipline. Hands over clean opportunities to AEs.", "next": "Leads deep discovery on complex inbound leads. Refines qualification frameworks. Mentors juniors on inbound conversion patterns."}, {"name": "Operational Excellence", "type": "U", "focus": null, "now": "Prioritises daily activity to maximise pipeline contribution. Tracks own metrics consistently (calls, emails, conversions, response time). Follows established processes.", "next": "Optimises own workflows. Balances multiple priorities efficiently. Identifies process inefficiencies and proposes improvements."}, {"name": "Business Acumen", "type": "U", "focus": null, "now": "Understands key SaaS and hospitality metrics. Recognises how SDR activity feeds the broader funnel and impacts revenue and customer experience.", "next": "Applies SaaS metrics confidently in day-to-day decisions. Articulates Amenitiz commercial value across personas and segments."}, {"name": "CRM & Data Discipline", "type": "S", "focus": null, "now": "Maintains CRM accuracy for own activity. Logs calls, emails, outcomes and lead status promptly and consistently. Ensures clean handovers.", "next": "Uses CRM strategically to spot performance patterns. Proposes pipeline hygiene improvements and contributes to reporting accuracy."}]}
+};
+const icTracks = [{"id": "SDR", "label": "SDR"}, {"id": "BDR", "label": "BDR"}, {"id": "AE", "label": "AE"}, {"id": "Coach", "label": "Coach"}];
+const icLevels = ["IC4", "IC3", "IC2", "IC1"];
+const icGrid   = {"ic5srae": {"level": "IC4", "track": "AE"}, "ic4ae": {"level": "IC3", "track": "AE"}, "ic4srbdr": {"level": "IC3", "track": "BDR"}, "ic3sdr": {"level": "IC2", "track": "SDR"}, "ic3bdr": {"level": "IC2", "track": "BDR"}, "coach": {"level": "IC2", "track": "Coach"}, "ic1sdr": {"level": "IC1", "track": "SDR"}};
+const mgLevels = ["M5", "M4", "M3"];
+const mgLadder = {"m5": {"level": "M5"}, "m4sdr": {"level": "M4"}, "m4": {"level": "M4"}, "m3sdr": {"level": "M3"}, "m3ae": {"level": "M3"}};
+const levelDefs = {"IC1": {"title": "IC1 — Specialist (entry)", "track": "IC", "mantra": "Given clear scripts, frameworks and coaching: execute consistently, learn the craft, ramp into the role.", "dimensions": [{"label": "Scope of Influence", "text": "Self / pipeline contribution — In Sales this is the starting professional role (not a traineeship). Direct impact is on own activity volume, quality of conversations, and contribution to team pipeline. Reports daily to a Team Leader."}, {"label": "Complexity & Problem Solving", "text": "Executes well-defined tasks using established frameworks, scripts, cadences and qualification structures. Builds problem-solving muscle by escalating clearly with 'what I tried first'."}, {"label": "Expertise", "text": "Building knowledge of product, customer, and the sales motion. Ramps through Month 0–6 with measurable milestones. Strong execution discipline expected from day one."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Takes responsibility for assigned tasks. Asks for help proactively and follows through on commitments.", "Delivers within agreed deadlines. Builds activity discipline and consistency from week one.", "Shows initiative in learning the role end-to-end and improving own performance."]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Completes tasks promptly using established frameworks and scripts.", "Adapts to changing daily priorities (e.g. inbound spikes, campaign launches) with manager support.", "Identifies basic problems and escalates them clearly with what they tried first."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Embraces the ramp curve. Sees the Month 0–6 milestones as goals to hit, not pressure.", "Actively seeks feedback on calls/emails. Applies coaching points across the next interactions.", "Uses internal resources, peers and manager to learn faster. Shadows senior peers."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Listens, observes and learns from peers and team leaders.", "Communicates respectfully and openly with colleagues across functions.", "Contributes positively to team culture. Asks before assuming and shares wins to lift the team."]}], "manager": null}, "IC2": {"title": "IC2 — Senior Specialist", "track": "IC", "mantra": "Given why, what: figure out HOW then DO.", "dimensions": [{"label": "Scope of Influence", "text": "Team — Works within their own team and has direct impact on themselves and direct peers. Often mentors juniors informally."}, {"label": "Complexity & Problem Solving", "text": "Uses existing tools and processes to solve assigned tasks autonomously. Identifies patterns and proposes small improvements."}, {"label": "Expertise", "text": "Has working knowledge and experience in their own discipline. Operates without close coaching."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Takes responsibility for tasks under supervision, ensuring success.", "Delivers work that is aligned with high standards and deadlines.", "Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'"]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Completes tasks promptly with guidance.", "Adapts to immediate changes in priorities.", "Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Delivers work aligned with team objectives, focusing on measurable results.", "Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.", "Shows commitment to continuous learning and growth; seeks feedback to improve."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Supports team success with constructive contributions.", "Respects others' input and communicates respectfully and openly.", "Maintains a positive attitude to foster a healthy culture and builds trust within the team."]}], "manager": null}, "IC3": {"title": "IC3 — Lead Specialist", "track": "IC", "mantra": "Given why: figure out WHAT, HOW then DO.", "dimensions": [{"label": "Scope of Influence", "text": "Department — Works within their own function, occasionally interacts with other departments. Mentors more junior people structurally."}, {"label": "Complexity & Problem Solving", "text": "Contributes to large projects and is a force of proposition on their own scope, working towards global improvements."}, {"label": "Expertise", "text": "Has in-depth knowledge of own discipline; acts as a resource for colleagues with less experience."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Takes responsibility for tasks under supervision, ensuring success.", "Delivers high-standard work on time, showing initiative in improving processes.", "Stays on top of responsibilities and demonstrates accountability for impactful results without supervision."]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Delivers quick quality work under changing conditions with limited supervision.", "Manages multiple priorities efficiently.", "Adapts quickly to market or organisational changes, demonstrating resilience.", "Encourages innovative solutions; balances short-term fixes with long-term considerations."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.", "Exceeds goals by proactively identifying opportunities.", "Seeks growth opportunities aligned with company goals."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Builds strong relationships with stakeholders and collaborators.", "Resolves conflicts constructively, fostering stronger team cohesion and trust.", "Supports team members in achieving shared goals."]}], "manager": null}, "IC4": {"title": "IC4 — Senior IC / Sub-discipline expert", "track": "IC", "mantra": "Given white space: figure out WHY, WHAT, HOW, then DO.", "dimensions": [{"label": "Scope of Influence", "text": "Company — Works with peers from different functions and has impact across departments."}, {"label": "Complexity & Problem Solving", "text": "Owns and solves complex tasks that are part of a large project, or leads small projects on their own."}, {"label": "Expertise", "text": "Has in-depth knowledge in own discipline and advanced knowledge of related disciplines."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Takes responsibility for tasks under supervision, ensuring success.", "Delivers high-standard work on time, showing initiative in improving processes.", "Stays on top of responsibilities and demonstrates accountability for impactful results without supervision."]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Delivers quick quality work under changing conditions with limited supervision.", "Manages multiple priorities efficiently.", "Adapts quickly to market or organisational changes, demonstrating resilience.", "Encourages innovative solutions; balances short-term fixes with long-term considerations."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.", "Exceeds goals by proactively identifying opportunities.", "Seeks growth opportunities aligned with company goals."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Builds strong relationships with stakeholders and collaborators.", "Resolves conflicts constructively, fostering stronger team cohesion and trust.", "Supports team members in achieving shared goals."]}], "manager": null}, "M3": {"title": "M3 — Team Leader", "track": "Manager", "mantra": "Given why: figure out WHAT, HOW then DO.", "dimensions": [{"label": "Manager Scope", "text": "Manages a small team of individual contributors, often junior. Direct impact on team productivity and quality. Reports into the Manager (M4)."}, {"label": "Responsibility & Accountability", "text": "Cascades strategy from their Manager. Coaches and develops direct reports. Owns daily team operations and balances people management with hands-on operational work."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Takes responsibility for tasks under supervision, ensuring success.", "Delivers high-standard work on time, showing initiative in improving processes.", "Stays on top of responsibilities and demonstrates accountability for impactful results without supervision."]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Delivers quick quality work under changing conditions with limited supervision.", "Manages multiple priorities efficiently.", "Adapts quickly to market or organisational changes, demonstrating resilience.", "Encourages innovative solutions; balances short-term fixes with long-term considerations."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.", "Exceeds goals by proactively identifying opportunities.", "Seeks growth opportunities aligned with company goals."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Builds strong relationships with stakeholders and collaborators.", "Resolves conflicts constructively, fostering stronger team cohesion and trust.", "Supports team members in achieving shared goals."]}], "manager": [{"label": "Capability", "bullets": ["Sets a clear vision and goals.", "Communicates strategic priorities.", "Delegates effectively.", "Removes obstacles.", "Holds people accountable."]}, {"label": "Compassion", "bullets": ["Identifies individual strengths.", "Adapts approach to connect with others.", "Encourages two-way communication.", "Role-models vulnerability & empathy.", "Gives and solicits feedback."]}, {"label": "Community", "bullets": ["Ensures alignment within the team.", "Communicates openly and inclusively.", "Ensures all people are heard.", "Creates space for building connection.", "Pursues collective growth."]}]}, "M4": {"title": "M4 — Manager", "track": "Manager", "mantra": "Given white space: figure out WHY, WHAT, HOW, then DO.", "dimensions": [{"label": "Manager Scope", "text": "Manages individual contributors. Owns performance of a single team with mixed roles. May still own some operational responsibilities, but spends most time managing and coaching."}, {"label": "Responsibility & Accountability", "text": "Cascades strategy and operational directions. Leads people development and hiring plans. Role-models company culture, values and principles."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Takes responsibility for tasks under supervision, ensuring success.", "Delivers high-standard work on time, showing initiative in improving processes.", "Stays on top of responsibilities and demonstrates accountability for impactful results without supervision."]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Delivers quick quality work under changing conditions with limited supervision.", "Manages multiple priorities efficiently.", "Adapts quickly to market or organisational changes, demonstrating resilience.", "Encourages innovative solutions; balances short-term fixes with long-term considerations."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.", "Exceeds goals by proactively identifying opportunities.", "Seeks growth opportunities aligned with company goals."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Builds strong relationships with stakeholders and collaborators.", "Resolves conflicts constructively, fostering stronger team cohesion and trust.", "Supports team members in achieving shared goals."]}], "manager": [{"label": "Capability", "bullets": ["Sets a clear vision and goals.", "Communicates strategic priorities.", "Delegates effectively.", "Removes obstacles.", "Holds people accountable."]}, {"label": "Compassion", "bullets": ["Identifies individual strengths.", "Adapts approach to connect with others.", "Encourages two-way communication.", "Role-models vulnerability & empathy.", "Gives and solicits feedback."]}, {"label": "Community", "bullets": ["Ensures alignment within the team.", "Communicates openly and inclusively.", "Ensures all people are heard.", "Creates space for building connection.", "Pursues collective growth."]}]}, "M5": {"title": "M5 — Head of", "track": "Manager", "mantra": "With increasing scope, given white space: figure out WHY, WHAT, HOW, then DO.", "dimensions": [{"label": "Manager Scope", "text": "Owns performance of, and is accountable for, the results of a team — or more often, multiple teams representing a wider activity or business unit."}, {"label": "Responsibility & Accountability", "text": "Sets the team roadmap driven by company strategy. Proposes budget and workforce planning. Mentors managers in the manager community."}], "core": [{"label": "Ownership, Initiative & Commitment", "bullets": ["Leads initiatives aligning with company goals and inspires others to take ownership.", "Consistently exceeds expectations through proactive effort.", "Inspires others to take ownership and responsibility for success."]}, {"label": "Speed of execution, Adaptability & Problem Solving", "bullets": ["Anticipates obstacles and adjusts strategies.", "Consistently executes critical projects on tight timelines.", "Improves team adaptability, resilience and scalability in dynamic environments.", "Diagnoses and resolves complex problems."]}, {"label": "Ambition, Continuous Learning & Impact Driven", "bullets": ["Shapes high-impact initiatives and aligns efforts with priorities.", "Aligns team efforts with strategic priorities.", "Encourages the team to set ambitious goals and exceed them."]}, {"label": "Team Work, Collaboration, Interpersonal Intelligence & Respect", "bullets": ["Drives alignment across teams for shared success.", "Builds cross-functional relationships to drive alignment and shared goals.", "Facilitates open dialogue to resolve interpersonal challenges.", "Demonstrates transparency and honesty to build trust."]}], "manager": [{"label": "Capability", "bullets": ["Sets a clear vision and goals.", "Communicates strategic priorities.", "Delegates effectively.", "Removes obstacles.", "Holds people accountable."]}, {"label": "Compassion", "bullets": ["Identifies individual strengths.", "Adapts approach to connect with others.", "Encourages two-way communication.", "Role-models vulnerability & empathy.", "Gives and solicits feedback."]}, {"label": "Community", "bullets": ["Ensures alignment within the team.", "Communicates openly and inclusively.", "Ensures all people are heard.", "Creates space for building connection.", "Pursues collective growth."]}]}};
+
+// ── BUILD PATHS (multi-role per cell) ──
+function buildPaths() {
+  const c = document.getElementById('pathsContainer');
+  let html = '';
+  // IC
+  html += '<div class="path-section path-section-ic"><div class="path-head"><div class="path-head-text"><div class="path-head-title">Individual Contributor</div><div class="path-head-sub">Deepen your craft. SDR / BDR / AE specialisations + Player-Coach hybrid. From IC1 (Specialist) to IC4 (Senior IC).</div></div></div>';
+  html += '<div class="ic-grid-wrap"><div class="ic-grid"><div></div>';
+  icTracks.forEach(t => { html += `<div class="track-header">${t.label}</div>`; });
+  icLevels.forEach(lvl => {
+    html += `<div class="level-label ic-label" data-level="${lvl}" title="Click to see ${lvl} level definition">${lvl}</div>`;
+    icTracks.forEach(track => {
+      const roleIds = Object.keys(icGrid).filter(rid => icGrid[rid].level===lvl && icGrid[rid].track===track.id);
+      if (roleIds.length === 0) {
+        html += '<div class="org-empty"></div>';
+      } else {
+        html += '<div class="cell-wrap">';
+        roleIds.forEach(rid => {
+          const r = roles[rid];
+          let cls = '';
+          if (r.track === 'IC / Hybrid') cls += ' org-cell-hybrid';
+          if (r.gate) cls += ' org-cell-gated';
+          const gateTag = r.gate ? `<span class="gate-tag">${r.gate.label}</span>` : '';
+          html += `<div class="org-cell${cls}" data-id="${rid}">${r.label}${gateTag}</div>`;
+        });
+        html += '</div>';
+      }
+    });
+  });
+  html += '</div></div></div>';
+
+  // Manager
+  html += '<div class="path-section path-section-mg"><div class="path-head"><div class="path-head-text"><div class="path-head-title">Managerial</div><div class="path-head-sub">Lead sales teams. From M3 (Team Leader) up to M5 (Head of Sales).</div></div></div>';
+  html += '<div class="mg-ladder">';
+  mgLevels.forEach(lvl => {
+    html += `<div class="mg-row">`;
+    html += `<div class="level-label mg-label" data-level="${lvl}" title="Click to see ${lvl} level definition">${lvl}</div>`;
+    const roleIds = Object.keys(mgLadder).filter(rid => mgLadder[rid].level === lvl);
+    html += '<div class="mg-roles">';
+    roleIds.forEach(rid => {
+      html += `<div class="org-cell org-cell-mg" data-id="${rid}">${roles[rid].label}</div>`;
+    });
+    html += '</div></div>';
+  });
+  html += '</div></div>';
+
+  c.innerHTML = html;
+  c.querySelectorAll('.org-cell').forEach(cell => cell.addEventListener('click', () => render(cell.dataset.id)));
+  c.querySelectorAll('.level-label').forEach(lbl => lbl.addEventListener('click', () => onLevelLabelClick(lbl.dataset.level)));
+}
+
+// ── PANEL TOGGLE ──
+function setPanelOpen(panelId, open) { document.getElementById(panelId).classList.toggle('is-open', open); }
+document.querySelectorAll('.panel-header').forEach(h => {
+  h.addEventListener('click', () => { h.closest('.panel').classList.toggle('is-open'); });
+});
+
+// ── LEVEL DEFINITION ──
+let _currentLevel = null;
+function renderLevelDefinition(lvl) {
+  const def = levelDefs[lvl];
+  if (!def) return;
+  const panel = document.getElementById('ldPanel');
+  panel.classList.toggle('is-mg', def.track==='Manager');
+  panel.classList.remove('is-hybrid');
+  document.getElementById('ldTitle').innerHTML = `<span class="panel-title-strong">${def.title}</span> · ${def.track==='Manager'?'Manager track':'IC track'}`;
+  let html = `<div class="ld-mantra">"${def.mantra}"</div>`;
+  html += `<div class="ld-grid${def.dimensions.length===2?' cols-2':''}">`;
+  html += def.dimensions.map(d => `<div class="ld-dim"><div class="ld-dim-label">${d.label}</div><div class="ld-dim-text">${d.text}</div></div>`).join('');
+  html += '</div>';
+  document.getElementById('ldInner').innerHTML = html;
+  document.querySelectorAll('.level-label').forEach(l => l.classList.toggle('active-level', l.dataset.level===lvl));
+}
+
+// ── COMPETENCIES PANEL (level-bound core) ──
+let _activeCmpTab = 'core';
+function renderCompetencies(lvl) {
+  const def = levelDefs[lvl];
+  if (!def) return;
+  const panel = document.getElementById('cmpPanel');
+  panel.classList.toggle('is-mg', def.track==='Manager');
+  panel.classList.remove('is-hybrid');
+  document.getElementById('cmpTitle').innerHTML = `<span class="panel-title-strong">${def.title}</span> · ${def.track==='Manager'?'Manager track':'IC track'}`;
+  const tabsEl = document.getElementById('cmpTabs');
+  let tabsHtml = `<button class="cmp-tab" data-tab="core"><span class="cmp-tab-dot dot-core"></span>Core</button>`;
+  if (def.manager) tabsHtml += `<button class="cmp-tab" data-tab="persona"><span class="cmp-tab-dot dot-persona"></span>Manager Persona</button>`;
+  tabsEl.innerHTML = tabsHtml;
+  tabsEl.querySelectorAll('.cmp-tab').forEach(t => t.addEventListener('click', () => switchCmpTab(t.dataset.tab)));
+  const contentsEl = document.getElementById('cmpContents');
+  let cHtml = `<div class="cmp-content" data-tab="core"><div class="cmp-grid-2">`;
+  cHtml += def.core.map(c => `<div class="cmp-card"><div class="cmp-card-label">${c.label}</div><ul class="cmp-bullets">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+  cHtml += '</div></div>';
+  if (def.manager) {
+    cHtml += `<div class="cmp-content" data-tab="persona"><div class="cmp-grid-3">`;
+    cHtml += def.manager.map(c => `<div class="cmp-card persona"><div class="cmp-card-label">${c.label}</div><ul class="cmp-bullets">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+    cHtml += '</div></div>';
+  }
+  contentsEl.innerHTML = cHtml;
+  if (_activeCmpTab==='persona' && !def.manager) _activeCmpTab='core';
+  switchCmpTab(_activeCmpTab);
+}
+function switchCmpTab(tab) {
+  _activeCmpTab = tab;
+  document.querySelectorAll('#cmpTabs .cmp-tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
+  document.querySelectorAll('#cmpContents .cmp-content').forEach(c => c.classList.toggle('active', c.dataset.tab===tab));
+}
+
+// ── LEVEL CLICK ──
+function onLevelLabelClick(lvl) {
+  _currentLevel = lvl;
+  document.querySelectorAll('.org-cell').forEach(c => c.classList.remove('active'));
+  renderLevelDefinition(lvl);
+  renderCompetencies(lvl);
+  setPanelOpen('ldPanel', true);
+  setPanelOpen('cmpPanel', true);
+  setTimeout(() => { document.getElementById('ldPanel').scrollIntoView({behavior:'smooth', block:'start'}); }, 100);
+}
+
+// ── TIMELINE BANNER (replaces multi-card KPI strip) ──
+function renderTimeline(role) {
+  const el = document.getElementById('kpiStrip');
+  const t = (role.kpi && role.kpi.timeline) ? role.kpi.timeline : '—';
+  // Determine the next role for the caption
+  let nextHint = '';
+  if (role.nextId && roles[role.nextId]) {
+    const next = roles[role.nextId];
+    nextHint = `Hitting performance milestones in this window typically unlocks promotion to <strong>${next.label}</strong> (${next.level}).`;
+  } else if (role.nextLabel && role.nextLabel !== '—') {
+    nextHint = `Next progression typically goes to <strong>${role.nextLabel}</strong>${role.nextLevel ? ' ('+role.nextLevel+')' : ''}.`;
+  } else {
+    nextHint = 'Top of the track.';
+  }
+  el.innerHTML = `
+    <div class="timeline-banner">
+      <div class="timeline-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div class="timeline-text">
+        <div class="timeline-row"><span class="timeline-label">Timeline</span><span class="timeline-value">${t}</span></div>
+        <div class="timeline-caption">Progression follows performance milestones tied to the months indicated. ${nextHint}</div>
+      </div>
+    </div>
+  `;
+}
+
+// ── BADGES (type + focus) ──
+function badge(type) {
+  if (type==='U') return '<span class="badge b-u">universal</span>';
+  if (type==='R') return '<span class="badge b-r">role-specific</span>';
+  return '<span class="badge b-s">seniority-gated</span>';
+}
+function focusBadge(focus) {
+  if (focus === 'outbound') return '<span class="badge b-out">outbound</span>';
+  if (focus === 'inbound')  return '<span class="badge b-in">inbound</span>';
+  return '';
+}
+
+// ── MAIN RENDER ──
+function render(roleId) {
+  const role = roles[roleId];
+  if (!role) return;
+  const isMg = role.track === 'Manager';
+  const isHybrid = role.track === 'IC / Hybrid';
+
+  document.querySelectorAll('.org-cell').forEach(b => b.classList.toggle('active', b.dataset.id === roleId));
+  document.querySelectorAll('.level-label').forEach(l => l.classList.toggle('active-level', l.dataset.level === role.level));
+
+  const jc = document.getElementById('journeyCard');
+  jc.classList.toggle('is-mg', isMg);
+  jc.classList.toggle('is-hybrid', isHybrid);
+
+  // Journey
+  const jEl = document.getElementById('journey');
+  jEl.innerHTML = '';
+  const ids = role.journeyIds || [roleId];
+  const ci = ids.indexOf(roleId);
+  ids.forEach((id, i) => {
+    const r = roles[id];
+    if (!r) return;
+    const cls = i < ci ? 'j-past' : i === ci ? 'j-current' : i === ci + 1 ? 'j-next' : 'j-future';
+    const lc = i === ci ? 'current' : i === ci + 1 ? 'next' : '';
+    const trackCls = r.track === 'Manager' ? ' j-mg' : r.track === 'IC / Hybrid' ? ' j-hybrid' : '';
+    jEl.innerHTML += `<div class="jstep" data-id="${id}"><div class="jcircle ${cls}${trackCls}">${r.level}</div><div class="jlabel ${lc}">${r.label}</div></div>`;
+    if (i < ids.length - 1) {
+      const nextR = roles[ids[i+1]];
+      // Mark as optional if transitioning from IC (or hybrid) to Manager track
+      const isOpt = nextR && r.track !== 'Manager' && nextR.track === 'Manager';
+      const arrowCls = (i === ci ? 'active' : '') + (isOpt ? ' j-optional' : '');
+      jEl.innerHTML += isOpt
+        ? `<div class="jarrow-wrap"><div class="joptional-label">optional</div><div class="jarrow ${arrowCls}"></div></div>`
+        : `<div class="jarrow ${arrowCls}"></div>`;
+    }
+  });
+  jEl.querySelectorAll('.jstep').forEach(step => step.addEventListener('click', () => render(step.dataset.id)));
+
+  // Paths row
+  const pathsEl = document.getElementById('pathsRow');
+  let pathsHtml = '';
+  const validPaths = (role.paths || []).filter(p => p.id && roles[p.id]);
+  if (validPaths.length > 1 || (validPaths.length === 1 && validPaths[0].note)) {
+    pathsHtml += '<span class="paths-label">Growth options:</span>';
+    pathsHtml += validPaths.map(p => {
+      const target = roles[p.id];
+      const noteHtml = p.note ? `<span class="path-pill-note">— ${p.note}</span>` : '';
+      return `<button class="path-pill" data-id="${p.id}">${target.label} <span style="opacity:.7;font-size:10px">${target.level}</span> ${noteHtml}</button>`;
+    }).join('');
+  }
+  if (role.lateral && role.lateral.targetId && roles[role.lateral.targetId]) {
+    const t = roles[role.lateral.targetId];
+    if (pathsHtml) pathsHtml += '<span style="width:1px;height:18px;background:rgba(255,255,255,0.2);margin:0 4px"></span>';
+    pathsHtml += `<span class="lateral-label">Lateral:</span><button class="lateral-pill" data-id="${role.lateral.targetId}">${t.label} <span style="opacity:.7;font-size:10px">${t.level}</span></button>`;
+  }
+  if (pathsHtml) {
+    pathsEl.innerHTML = pathsHtml;
+    pathsEl.style.display = 'flex';
+    pathsEl.querySelectorAll('.path-pill, .lateral-pill').forEach(p => p.addEventListener('click', () => render(p.dataset.id)));
+  } else {
+    pathsEl.style.display = 'none';
+  }
+
+  renderTimeline(role);
+
+  // Gate banner (aspirational/upmarket roles)
+  const gb = document.getElementById('gateBanner');
+  if (role.gate) {
+    document.getElementById('gateBannerTitle').textContent = `${role.gate.label} gate — aspirational role`;
+    document.getElementById('gateBannerBody').innerHTML = role.gate.note;
+    gb.style.display = 'flex';
+  } else {
+    gb.style.display = 'none';
+  }
+
+  // (role summary removed — role identity is communicated via the role grid highlight, the NOW column header in progression, and the mini career path in "Your next role")
+
+  _currentLevel = role.level;
+  renderLevelDefinition(role.level);
+  renderCompetencies(role.level);
+
+  // New sections
+  renderCurlevCard(role, roleId);
+  renderProgressionGroups(role, roleId);
+  renderNextRole(role);
+}
+
+// ── LEVEL TRANSITIONS (highlights for "Your next role") ──
+const levelTransitions = {
+  "IC1→IC2": {
+    progression: "Demonstrated impact across Month 0–6, consistent activity discipline and ramp performance typically unlock progression to",
+    highlights: [
+      "You move from <strong>executing the script</strong> to <strong>designing your own approach</strong>",
+      "Scope expands from <strong>own activity</strong> to <strong>team-level contribution</strong>",
+      "You become an <strong>autonomous operator</strong> — no longer needing coaching on the basics",
+      "You start <strong>mentoring</strong> newer SDRs informally on what you've learned"
+    ]
+  },
+  "IC2→IC2": {
+    progression: "Proven mastery of pipeline generation and readiness for full-cycle ownership typically unlock the lateral move to",
+    highlights: [
+      "You shift from <strong>top-of-funnel only</strong> to <strong>full sales cycle ownership</strong>",
+      "Scope expands from <strong>booking meetings</strong> to <strong>prospect → demo → close end-to-end</strong>",
+      "You run <strong>your own demos</strong> and handle <strong>objections and negotiation</strong>",
+      "Your <strong>revenue contribution becomes direct</strong> — not just pipeline, but signed deals"
+    ]
+  },
+  "IC2→IC3": {
+    progression: "Strong individual performance, mastery of the full sales cycle and readiness for higher complexity typically unlock progression to",
+    highlights: [
+      "You shift from <strong>standard accounts</strong> to <strong>more complex, multi-stakeholder deals</strong>",
+      "Scope moves from <strong>own pipeline</strong> to <strong>strategic accounts and mentoring peers</strong>",
+      "You handle <strong>longer sales cycles</strong> with executive-level conversations",
+      "You contribute structured insights to <strong>sales strategy and playbooks</strong>"
+    ]
+  },
+  "IC3→IC3": {
+    progression: "Mastery of full-cycle outbound and readiness to focus on closing on warmer pipeline typically unlock the lateral move to",
+    highlights: [
+      "You shift from <strong>outbound full-cycle</strong> to <strong>closing-focused</strong> on SDR-sourced pipeline",
+      "Scope moves from <strong>building pipeline yourself</strong> to <strong>maximising conversion on warmer leads</strong>",
+      "You go deeper on <strong>demo quality and consultative selling</strong>",
+      "You focus on <strong>deal velocity and win rate</strong> as core KPIs"
+    ]
+  },
+  "IC3→IC4": {
+    progression: "Mastery of complex deals, multi-stakeholder dynamics and consistent overperformance typically unlock progression to",
+    highlights: [
+      "You <strong>set the standard</strong> for the AE function — your judgment is the benchmark",
+      "Scope moves from <strong>individual deals</strong> to <strong>strategic, high-revenue accounts</strong>",
+      "You <strong>mentor the broader AE team</strong> and shape sales playbooks",
+      "You represent Sales in <strong>cross-functional and leadership discussions</strong>"
+    ]
+  },
+  "M3→M4": {
+    progression: "Team performance, hiring success and broader scope typically unlock progression to",
+    highlights: [
+      "You shift from <strong>coaching one team</strong> to <strong>leading multiple teams</strong>",
+      "Scope moves from <strong>SDR or AE team</strong> to <strong>the full sales floor</strong>",
+      "You own <strong>cross-team performance, hiring strategy and pipeline coverage</strong>",
+      "You partner with <strong>Marketing, RevOps and Product</strong> on go-to-market"
+    ]
+  },
+  "M4→M5": {
+    progression: "Multi-team leadership, strategic ownership and culture-shaping influence typically unlock progression to",
+    highlights: [
+      "You move from <strong>managing teams</strong> to <strong>owning the Sales function</strong>",
+      "Scope expands to the <strong>full GTM motion</strong> — SDR + BDR + AE end-to-end",
+      "You define <strong>Go-to-Market strategy, revenue targets and team architecture</strong>",
+      "You represent Sales at <strong>executive and board level</strong>"
+    ]
+  }
+};
+
+function getTransitionKey(role) {
+  if (!role.nextId && (!role.nextLevel || role.nextLevel === '—')) return null;
+  return `${role.level}→${role.nextLevel}`;
+}
+
+// ── CURRENT LEVEL CARD (handles 4 states: progression / branching / optional / top-of-track) ──
+function renderCurlevCard(role, roleId) {
+  const isMg = role.track === 'Manager';
+  const isHybrid = role.track === 'IC / Hybrid';
+  const card = document.getElementById('curlevCard');
+  card.classList.toggle('is-mg', isMg);
+  card.classList.toggle('is-hybrid', isHybrid);
+
+  // SPECIAL CASE: role with multiple next options (e.g. Player Coach)
+  if (role.nextOptions && role.nextOptions.length > 1) {
+    const optsTxt = role.nextOptions.map(o => `<strong>${o.label}</strong> (${o.level})`).join(' or ');
+    card.innerHTML = `<span class="curlev-pill">Branching point</span><div class="curlev-headline">Two paths forward.</div><div class="curlev-text">From this hybrid role you can step back into the pure IC track or step up into management. Possible next roles: ${optsTxt}. Pick the one that matches your career intent.</div>`;
+    return;
+  }
+
+  const hasNext = role.nextId || (role.nextLabel && role.nextLabel !== '—');
+  if (!hasNext) {
+    const ids = role.journeyIds || [];
+    const ci = ids.indexOf(roleId);
+    const hasOptional = ci >= 0 && ci < ids.length - 1;
+    if (hasOptional) {
+      const optSteps = ids.slice(ci+1).map(id => roles[id]).filter(Boolean);
+      const stepsTxt = optSteps.map(r => `<strong>${r.label}</strong> (${r.level})`).join(' → ');
+      card.innerHTML = `<span class="curlev-pill">Optional paths</span><div class="curlev-headline">Top of your IC discipline.</div><div class="curlev-text">From here, growth typically means <strong>broadening scope at this level</strong> or — optionally — moving onto the manager track. Possible continuations: ${stepsTxt}. See the full career path below.</div>`;
+    } else {
+      card.innerHTML = `<span class="curlev-pill">Top of track</span><div class="curlev-headline">You've reached the most senior level on this path.</div><div class="curlev-text">From here, growth is about <strong>broadening scope, shaping culture and elevating the entire function</strong> rather than moving to a different level.</div>`;
+    }
+    return;
+  }
+  const key = getTransitionKey(role);
+  const t = levelTransitions[key];
+  const headline = isMg ? "Leadership & scope-driven" : isHybrid ? "Coaching & scope-driven" : "Performance & scope-driven";
+  const txt = t ? t.progression : "Demonstrated impact, expanded scope and consistent delivery typically unlock progression to";
+  const nextLabel = role.nextId && roles[role.nextId] ? roles[role.nextId].label : role.nextLabel;
+  const nextLevel = role.nextLevel || (role.nextId && roles[role.nextId] ? roles[role.nextId].level : '');
+  card.innerHTML = `<span class="curlev-pill">Progression</span><div class="curlev-headline">${headline}</div><div class="curlev-text">${txt} <strong>${nextLabel}</strong>${nextLevel ? ' ('+nextLevel+')' : ''}.</div>`;
+}
+
+// ── PROGRESSION PATH — grouped by type (U / R / S) ──
+function renderProgressionGroups(role, roleId) {
+  const groups = [
+    {key:"U", title:"Universal — the foundations", hint:"expected at every role across Amenitiz", cls:"is-u"},
+    {key:"R", title:"Role-specific — your craft", hint:"unique to this discipline and track", cls:"is-r"},
+    {key:"S", title:"Seniority-gated — leadership edge", hint:"unlock with broader scope and influence", cls:"is-s"}
+  ];
+  const isMg = role.track === 'Manager';
+  const isHybrid = role.track === 'IC / Hybrid';
+  // Determine NEXT column header
+  let nextLabel;
+  const hasNext = role.nextId || (role.nextLabel && role.nextLabel !== '—');
+  if (hasNext) {
+    const nextRole = role.nextId && roles[role.nextId] ? roles[role.nextId] : null;
+    if (nextRole) {
+      nextLabel = `${nextRole.label} — ${nextRole.level} · next`;
+    } else {
+      nextLabel = `${role.nextLabel}${role.nextLevel ? ' — '+role.nextLevel : ''} · next`;
+    }
+  } else {
+    const ids = role.journeyIds || [];
+    const ci = ids.indexOf(roleId);
+    const hasOptional = ci >= 0 && ci < ids.length - 1;
+    const hasGrowthData = (role.competencies || []).some(c => c.next && c.next !== '—' && !c.next.startsWith('—'));
+    nextLabel = (hasOptional && hasGrowthData) ? 'Growth direction · within this level' : 'Top of track · no further level';
+  }
+  // Column class modifier for NOW header
+  const nowColCls = isMg ? ' is-mg-h' : isHybrid ? ' is-hybrid-h' : '';
+  let html = '';
+  groups.forEach(g => {
+    const items = (role.competencies || []).filter(c => c.type===g.key);
+    if (items.length===0) return;
+    let nowRows='', nextRows='';
+    items.forEach(c => {
+      const isNA = (c.now || '').startsWith('Not yet applicable');
+      const isNextNA = !c.next || c.next==='—';
+      const focus = focusBadge(c.focus);
+      nowRows += `<div class="comp-row"><div class="comp-name">${c.name}${focus}</div><div class="${isNA?'comp-na':'comp-desc'}">${c.now}</div></div>`;
+      nextRows += `<div class="comp-row"><div class="comp-name">${c.name}${c.nextNew?' <span class="badge b-new">new</span>':''}${focus}</div><div class="${isNextNA?'comp-na':'comp-desc'}">${isNextNA?'No further progression at this level.':c.next}</div></div>`;
+    });
+    html += `<div class="cmp-group ${g.cls}">
+      <div class="cmp-group-banner">
+        <span class="cmp-group-title">${g.title}</span>
+        <span class="cmp-group-hint">— ${g.hint}</span>
+        <span class="cmp-group-count">${items.length} competenc${items.length===1?'y':'ies'}</span>
+      </div>
+      <div class="cmp-group-body">
+        <div class="cmp-group-col is-now${nowColCls}">
+          <div class="cmp-group-col-h">${role.label} — ${role.level} · NOW</div>
+          ${nowRows}
+        </div>
+        <div class="cmp-group-col is-next">
+          <div class="cmp-group-col-h">${nextLabel.toUpperCase()}</div>
+          ${nextRows}
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('progGroups').innerHTML = html;
+}
+
+// ── NEXT ROLE SECTION ──
+function renderNextRole(role) {
+  const block = document.getElementById('nextroleBlock');
+
+  // SPECIAL CASE: multiple next options (e.g. Player Coach)
+  if (role.nextOptions && role.nextOptions.length > 1) {
+    block.style.display = 'block';
+    const pathEl = document.getElementById('nextrolePath');
+    const isCurHybrid = role.track === 'IC / Hybrid';
+    pathEl.classList.toggle('is-hybrid', isCurHybrid);
+    pathEl.classList.remove('is-mg');
+    const curColorCls = isCurHybrid ? ' is-hybrid-color' : '';
+    // Two-branch mini path: current -> [option A], current -> [option B]
+    const optionsHtml = role.nextOptions.map(opt => {
+      const optRole = roles[opt.id];
+      const lbl = optRole ? optRole.label : opt.label;
+      const lvl = optRole ? optRole.level : opt.level;
+      return `<div class="nrp-step"><div class="nrp-circle next">${lvl}</div><div class="nrp-label next">${lbl}</div></div>`;
+    }).join('<div style="width:8px"></div>');
+    pathEl.innerHTML = `
+      <div class="blob jb1"></div>
+      <div class="nextrole-path-label">two paths forward — pick one</div>
+      <div class="nextrole-path-flow">
+        <div class="nrp-step"><div class="nrp-circle current${curColorCls}">${role.level}</div><div class="nrp-label">${role.label}</div></div>
+        <div class="nrp-arrow"></div>
+        ${optionsHtml}
+      </div>`;
+    // Two detail cards side by side
+    const detailEl = document.getElementById('nextroleDetail');
+    detailEl.classList.add('is-branching');
+    const cards = role.nextOptions.map(opt => {
+      const optRole = roles[opt.id];
+      const summary = optRole ? optRole.summary : '';
+      const isMgOpt = optRole && optRole.track === 'Manager';
+      // Prefer inline highlights from the option itself; fall back to level transition if not provided
+      let topHighlights = opt.highlights || [];
+      if (!topHighlights.length) {
+        const key = `${role.level}→${optRole ? optRole.level : opt.level}`;
+        const t = levelTransitions[key];
+        topHighlights = (t && t.highlights ? t.highlights : []).slice(0, 2);
+      }
+      return `
+        <div class="branch-card ${isMgOpt ? 'is-mg' : 'is-ic'}">
+          <div class="branch-label">${isMgOpt ? '→ Step into management' : '→ Pure IC path'}</div>
+          <div class="branch-title">${opt.label} <span class="nextrole-level-pill">${opt.level}</span></div>
+          <div class="branch-note">${opt.note || ''}</div>
+          <div class="branch-desc">${summary || ''}</div>
+          ${topHighlights.length ? `<div class="branch-highlights">${topHighlights.map(h => `<div class="highlight-box">${h}</div>`).join('')}</div>` : ''}
+          <button class="branch-cta" data-id="${opt.id}">Explore ${opt.label}</button>
+        </div>`;
+    }).join('');
+    detailEl.innerHTML = `
+      <div class="nextrole-detail-deco"></div>
+      <div class="nextrole-detail-label"><span class="nextrole-detail-arrow">→</span> Two next stops — pick the one that matches your intent</div>
+      <div class="branches-grid">${cards}</div>`;
+    detailEl.querySelectorAll('.branch-cta').forEach(b => b.addEventListener('click', () => render(b.dataset.id)));
+    return;
+  }
+  detailEl_clearBranching();
+
+  const hasNext = role.nextId || (role.nextLabel && role.nextLabel !== '—');
+  if (!hasNext) { block.style.display = 'none'; return; }
+  block.style.display = 'block';
+
+  const nextRole = role.nextId && roles[role.nextId] ? roles[role.nextId] : null;
+  const nextLabel = nextRole ? nextRole.label : role.nextLabel;
+  const nextLevel = nextRole ? nextRole.level : role.nextLevel;
+  const nextSummary = nextRole ? nextRole.summary : '';
+  const nextIsMg = nextRole && nextRole.track === 'Manager';
+  const nextIsHybrid = nextRole && nextRole.track === 'IC / Hybrid';
+
+  const key = getTransitionKey(role);
+  const t = levelTransitions[key] || { highlights: [
+    "You take on <strong>broader scope</strong> at the next level",
+    "Your <strong>impact grows</strong> beyond your current scope",
+    "You become a <strong>reference</strong> for others on your craft",
+    "You contribute to <strong>strategic decisions</strong> in your area"
+  ]};
+
+  const isCurMg = role.track === 'Manager';
+  const isCurHybrid = role.track === 'IC / Hybrid';
+  const pathEl = document.getElementById('nextrolePath');
+  pathEl.classList.toggle('is-mg', isCurMg && nextIsMg);
+  pathEl.classList.toggle('is-hybrid', isCurHybrid);
+  const curColorCls = isCurMg ? ' is-mg-color' : isCurHybrid ? ' is-hybrid-color' : '';
+  pathEl.innerHTML = `
+    <div class="blob jb1"></div>
+    <div class="nextrole-path-label">your career path</div>
+    <div class="nextrole-path-flow">
+      <div class="nrp-step"><div class="nrp-circle current${curColorCls}">${role.level}</div><div class="nrp-label">${role.label}</div></div>
+      <div class="nrp-arrow"></div>
+      <div class="nrp-step"><div class="nrp-circle next">${nextLevel || ''}</div><div class="nrp-label next">${nextLabel}</div></div>
+    </div>`;
+
+  const detailEl = document.getElementById('nextroleDetail');
+  const highlightsHtml = t.highlights.map(h => `<div class="highlight-box">${h}</div>`).join('');
+  const focusComps = (role.competencies || [])
+    .filter(c => c.type !== 'U' && c.next && c.next !== '—' && !c.next.startsWith('—'))
+    .slice(0, 4)
+    .map(c => c.name);
+  const focusHtml = focusComps.length > 0 ? `
+    <div class="focus-block">
+      <div class="focus-label">To get there, focus on developing</div>
+      <div class="focus-badges">${focusComps.map(f => `<span class="focus-badge">${f}</span>`).join('')}</div>
+    </div>` : '';
+
+  detailEl.innerHTML = `
+    <div class="nextrole-detail-deco"></div>
+    <div class="nextrole-detail-label"><span class="nextrole-detail-arrow">→</span> Next stop in your career</div>
+    <div class="nextrole-detail-title">${nextLabel} <span class="nextrole-level-pill">${nextLevel || ''}</span></div>
+    <div class="nextrole-detail-desc">${nextSummary || 'Next role on your progression path.'}</div>
+    <div class="highlights">${highlightsHtml}</div>
+    ${focusHtml}`;
+}
+
+function detailEl_clearBranching() {
+  const d = document.getElementById('nextroleDetail');
+  if (d) d.classList.remove('is-branching');
+}
+
+buildPaths();
+render('ic1sdr');
+
+</script>
+</body>
+</html>
